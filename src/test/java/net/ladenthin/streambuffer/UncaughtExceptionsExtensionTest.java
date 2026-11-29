@@ -37,16 +37,19 @@ class UncaughtExceptionsExtensionTest {
                 "writer");
         t.start();
         t.join();
-        final AssertionError failure = assertThrows(AssertionError.class, () -> extension.afterEach(context()));
+        final ExtensionContext context = context();
+        final AssertionError failure = assertThrows(AssertionError.class, () -> extension.afterEach(context));
         assertTrue(failure.getMessage().contains("the test"), failure.getMessage());
         assertTrue(failure.getCause().getMessage().contains("uncaught in thread writer"));
         assertEquals("a contract of the writer", failure.getCause().getCause().getMessage());
         // collected once: the next test is not failed by it
-        assertDoesNotThrow(() -> extension.afterEach(context()));
+        assertDoesNotThrow(() -> extension.afterEach(context));
     }
 
     @Test
     void aTestWithoutADyingThreadPasses() {
-        assertDoesNotThrow(() -> new UncaughtExceptionsExtension().afterEach(context()));
+        final UncaughtExceptionsExtension extension = new UncaughtExceptionsExtension();
+        final ExtensionContext context = context();
+        assertDoesNotThrow(() -> extension.afterEach(context));
     }
 }
