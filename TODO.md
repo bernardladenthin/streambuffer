@@ -149,9 +149,9 @@ annotated, so everything below is genuinely still open.
       `decideTrimExecution` call them; until then V1 says so.
     - [ ] jcstress `Mode.Termination` checks no values, and `waitForAnyData` and the timed
       `waitForAtLeast` have no termination test.
-    - [ ] SonarCloud `java:S5778` (major, new in #244): `UncaughtExceptionsExtensionTest`,
-      `anErrorOfABackgroundThreadFailsTheTest`, the lambda of `assertThrows` calls `context()` and
-      `afterEach(...)`, both may throw; take the context before the lambda.
+    - [x] SonarCloud `java:S5778` (major, new in #244): in `UncaughtExceptionsExtensionTest` the
+      lambdas of `assertThrows`/`assertDoesNotThrow` called `context()` and `afterEach(...)`, both
+      may throw; the context is now taken before the lambda.
   - [x] README, CHANGELOG, CLAUDE.md, `VERIFICATION-ASSUMPTIONS.md` (V10, V13, V17 and the gaps),
     the table above.
 
