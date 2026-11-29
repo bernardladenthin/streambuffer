@@ -131,8 +131,8 @@ annotated, so everything below is genuinely still open.
       1,530 traces accepted, every class trace with a committed write rejected. `check-graph.sh`
       runs the class control on its own (`class`) or the others without it (`controls-noclass`),
       `2c3d9ba`. Tables: `src/test/tla/README.md`.
-    - [ ] `common/check-proof-escapes` of bernardladenthin/actions (branch
-      `feat/check-proof-escapes`, not yet released): once released, a step in the
+    - [ ] `common/check-proof-escapes` of bernardladenthin/actions (merged to its main with #29,
+      not in v1.2.3, the latest release): once released, a step in the
       `repository-checks` job and a `proof-escapes` section in `.github/actions-config.json`
       (today: 29 files, 0 escapes).
     - [ ] `OffMod` into `SafeInv` of `StreamBufferRecords.tla` and `StreamBufferWait.tla`, so the
@@ -149,6 +149,9 @@ annotated, so everything below is genuinely still open.
       `decideTrimExecution` call them; until then V1 says so.
     - [ ] jcstress `Mode.Termination` checks no values, and `waitForAnyData` and the timed
       `waitForAtLeast` have no termination test.
+    - [ ] SonarCloud `java:S5778` (major, new in #244): `UncaughtExceptionsExtensionTest`,
+      `anErrorOfABackgroundThreadFailsTheTest`, the lambda of `assertThrows` calls `context()` and
+      `afterEach(...)`, both may throw; take the context before the lambda.
   - [x] README, CHANGELOG, CLAUDE.md, `VERIFICATION-ASSUMPTIONS.md` (V10, V13, V17 and the gaps),
     the table above.
 
@@ -176,9 +179,9 @@ annotated, so everything below is genuinely still open.
     numbers and limits in `src/test/tla/README.md`, "Trace validation".
 
     Still open:
-    - [ ] The CI step (job `tla-model`, scheduled only) has not run on GitHub yet; check the first
-      scheduled run (Monday 04:17 UTC) for green and its time (local estimate about 5 min for
-      the 33 traces and the controls).
+    - [x] The CI step (job `tla-model`) ran on GitHub: green in 4 min on 2026-11-27 (run
+      45985416231; 7 min on a slower runner the same day; local estimate about 5 min for the 33
+      traces and the controls).
     - [ ] Not covered by the scenarios: several writers and several closers (the detailed model has
       one of each; the A13 abstractions have several, but no trace check against them), trim (not
       modeled; the scenarios set `maxBufferElements` above the number of writes), and
@@ -323,9 +326,10 @@ annotated, so everything below is genuinely still open.
     `src/test/tla/README.md`, "Liveness with threads that call forever".
 
     Still open:
-    - [ ] The new models (`check.sh`, `tla-model`) and proofs (`proof.sh`, `tlaps-proofs`) have
-      not run on GitHub yet; check the first scheduled run (Monday 04:17 UTC) for green and its
-      times against the local ones (594 s and 2,866 s on 4 cores; the timeouts are 75 and 120 min).
+    - [x] The new models (`check.sh`, `tla-model`) and proofs (`proof.sh`, `tlaps-proofs`) ran on
+      GitHub, green on 2026-11-27 (run 45985416231): `check.sh` 18 min (local 594 s on 4 cores;
+      33 min on a slower runner the same day, which pushed `tla-model` past its 75 min, now 120,
+      #245), `proof.sh` 51 min (local 2,866 s; timeout 120 min).
     - [ ] `FairRole` is the proof's assumption; that it follows from the fairness per thread is
       argued and checked by TLC in bounded models only (tlapm cannot derive it for a symbolic set
       of threads: no rule from `\A q : P(q) ~> Q` to `(\E q : P(q)) ~> Q`).
