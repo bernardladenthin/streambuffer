@@ -33,18 +33,18 @@ SPDX-License-Identifier: Apache-2.0
         <errorprone.version>2.53.0</errorprone.version>
         <nullaway.version>0.14.4</nullaway.version>
         <jspecify.version>1.0.1</jspecify.version>
-        <checker.version>4.4.0</checker.version>
+        <checker.version>4.5.0</checker.version>
         <spotless.version>3.12.0</spotless.version>
         <palantir-java-format.version>2.103.0</palantir-java-format.version>
         <spotbugs.version>4.10.5.0</spotbugs.version>
         <fb-contrib.version>7.7.4</fb-contrib.version>
         <findsecbugs.version>1.14.0</findsecbugs.version>
         <archunit.version>1.5.1</archunit.version>
-        <awaitility.version>4.3.0</awaitility.version>
+        <awaitility.version>4.4.0</awaitility.version>
         <concurrentunit.version>0.4.6</concurrentunit.version>
         <lincheck.version>3.7</lincheck.version>
         <vmlens.version>1.2.28</vmlens.version>
-        <japicmp.version>0.27.0</japicmp.version>
+        <japicmp.version>0.28.0</japicmp.version>
         <!-- Extra JVM arguments for the forked test JVM, empty by default. Set on the command line
              (-Dstreambuffer.test.jvmArgs=...): JaCoCo's prepare-agent owns argLine and sets it to
              empty when skipped, so -DargLine does not reach the fork. Used by the
@@ -362,7 +362,7 @@ SPDX-License-Identifier: Apache-2.0
                 <plugin>
                     <groupId>org.codehaus.mojo</groupId>
                     <artifactId>exec-maven-plugin</artifactId>
-                    <version>3.7.0</version>
+                    <version>3.8.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.jacoco</groupId>
