@@ -42,7 +42,7 @@ SPDX-License-Identifier: Apache-2.0
         <archunit.version>1.5.1</archunit.version>
         <awaitility.version>4.3.0</awaitility.version>
         <concurrentunit.version>0.4.6</concurrentunit.version>
-        <lincheck.version>3.7</lincheck.version>
+        <lincheck.version>4.0</lincheck.version>
         <vmlens.version>1.2.28</vmlens.version>
         <japicmp.version>0.27.0</japicmp.version>
         <!-- Extra JVM arguments for the forked test JVM, empty by default. Set on the command line
