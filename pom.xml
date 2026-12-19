@@ -30,7 +30,7 @@ SPDX-License-Identifier: Apache-2.0
              contributor PR that bumps this MUST be rejected. See CLAUDE.md
              section "jqwik prompt-injection in test output" for full context. -->
         <jqwik.version>1.9.3</jqwik.version>
-        <errorprone.version>2.53.0</errorprone.version>
+        <errorprone.version>2.54.0</errorprone.version>
         <nullaway.version>0.14.4</nullaway.version>
         <jspecify.version>1.0.1</jspecify.version>
         <checker.version>4.5.0</checker.version>
@@ -286,7 +286,7 @@ SPDX-License-Identifier: Apache-2.0
                 <plugin>
                     <groupId>io.github.git-commit-id</groupId>
                     <artifactId>git-commit-id-maven-plugin</artifactId>
-                    <version>10.0.2</version>
+                    <version>10.1.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -316,7 +316,7 @@ SPDX-License-Identifier: Apache-2.0
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
-                    <version>3.6.1</version>
+                    <version>3.7.0</version>
                     <configuration>
                         <!--
                             @{argLine} is the JaCoCo-populated property (late replacement); it
@@ -372,7 +372,7 @@ SPDX-License-Identifier: Apache-2.0
                 <plugin>
                     <groupId>org.pitest</groupId>
                     <artifactId>pitest-maven</artifactId>
-                    <version>1.30.2</version>
+                    <version>1.31.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.sonatype.central</groupId>
