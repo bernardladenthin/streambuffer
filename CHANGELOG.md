@@ -266,6 +266,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   so they hold under concurrency. A falsified copy of each failed the RAC run (negative controls).
 
 ### Changed
+- **japicmp-maven-plugin 1.0.0, awaitility 4.4.1 (test scope), pitest-maven 1.31.1, maven-source-plugin
+  3.5.0, git-commit-id-maven-plugin 10.1.1 and `codecov/codecov-action` v7.2.0**, the shared build tooling in
+  step with the sibling repositories.
+  japicmp's major version is a redesigned HTML report (`target/japicmp/`); the compatibility gate and its
+  configuration are unchanged.
 - **spotless-maven-plugin 3.12.0, `ossf/scorecard-action` v2.6.0, `github/codeql-action` v4.39.4 and
   `anthropics/claude-code-action` v1.0.286**, in step with the sibling repositories.
 - **`anthropics/claude-code-action` v1.0.278**, in step with the sibling repositories.

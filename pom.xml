@@ -40,11 +40,11 @@ SPDX-License-Identifier: Apache-2.0
         <fb-contrib.version>7.7.4</fb-contrib.version>
         <findsecbugs.version>1.14.0</findsecbugs.version>
         <archunit.version>1.5.1</archunit.version>
-        <awaitility.version>4.4.0</awaitility.version>
+        <awaitility.version>4.4.1</awaitility.version>
         <concurrentunit.version>0.4.6</concurrentunit.version>
         <lincheck.version>4.0</lincheck.version>
         <vmlens.version>1.2.28</vmlens.version>
-        <japicmp.version>0.28.0</japicmp.version>
+        <japicmp.version>1.0.0</japicmp.version>
         <!-- Extra JVM arguments for the forked test JVM, empty by default. Set on the command line
              (-Dstreambuffer.test.jvmArgs=...): JaCoCo's prepare-agent owns argLine and sets it to
              empty when skipped, so -DargLine does not reach the fork. Used by the
@@ -286,7 +286,7 @@ SPDX-License-Identifier: Apache-2.0
                 <plugin>
                     <groupId>io.github.git-commit-id</groupId>
                     <artifactId>git-commit-id-maven-plugin</artifactId>
-                    <version>10.1.0</version>
+                    <version>10.1.1</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -311,7 +311,7 @@ SPDX-License-Identifier: Apache-2.0
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-source-plugin</artifactId>
-                    <version>3.4.0</version>
+                    <version>3.5.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -372,7 +372,7 @@ SPDX-License-Identifier: Apache-2.0
                 <plugin>
                     <groupId>org.pitest</groupId>
                     <artifactId>pitest-maven</artifactId>
-                    <version>1.31.0</version>
+                    <version>1.31.1</version>
                 </plugin>
                 <plugin>
                     <groupId>org.sonatype.central</groupId>
