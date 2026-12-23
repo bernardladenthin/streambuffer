@@ -10,7 +10,7 @@ The project is Apache-2.0. Its only compile dependencies are optional annotation
 (Error Prone annotations and JSpecify, Apache-2.0; Checker Framework qualifiers, MIT): consumers
 do not receive them transitively, and the JVM never loads them, so the library has no runtime
 dependency.
-JMH 1.37, JCStress 0.16, Lincheck 3.7, JUnit and jqwik are test-only tools.
+JMH 1.37, JCStress 0.16, Lincheck 4.0, JUnit and jqwik are test-only tools.
 Lincheck includes LGPL-3.0-or-later source files as well as its declared MPL license.
 A FOSSA scan of the old master revision does not cover this current build.
 
