@@ -9,6 +9,12 @@
       "lombok.config"
     ]
   },
+  "proof-escapes": {
+    "languages": [
+      "tla",
+      "jml"
+    ]
+  },
   "maven-versions": {
     "poms": [
       "pom.xml"

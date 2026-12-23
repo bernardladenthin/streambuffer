@@ -97,6 +97,8 @@ jobs:
         uses: bernardladenthin/actions/common/check-artifact-timeouts@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
       - name: Dependabot (every update weekly on Saturday, grouped)
         uses: bernardladenthin/actions/common/check-dependabot@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+      - name: Proof escapes (no OMITTED, AXIOM, assume, skipesc ... in the TLA+ modules and the JML contract)
+        uses: bernardladenthin/actions/common/check-proof-escapes@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
       - name: Maven versions (warns where a dependency or plugin differs from a sibling repository)
         uses: bernardladenthin/actions/java/check-maven-versions@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
       - name: Publication wiring and release asset contract (dry run)
