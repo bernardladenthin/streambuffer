@@ -100,7 +100,7 @@ public class StreamBufferConcurrentReadersTest {
     @DisplayName("two readers parked in read(), then two single-byte writes — both readers return")
     @Test
     public void read_twoParkedReadersTwoWrites_bothReturn() throws Exception {
-        for (int run = 0; run < StreamBufferTest.iterations(100, 10); run++) {
+        for (int run = 0; run < 100; run++) {
             // arrange
             final StreamBuffer sb = new StreamBuffer();
             final InputStream is = sb.getInputStream();
@@ -131,7 +131,7 @@ public class StreamBufferConcurrentReadersTest {
     @DisplayName("two readers parked in read(), then close() — both readers report the end of the stream")
     @Test
     public void read_twoParkedReadersClose_bothReturnEndOfStream() throws Exception {
-        for (int run = 0; run < StreamBufferTest.iterations(20, 5); run++) {
+        for (int run = 0; run < 20; run++) {
             // arrange
             final StreamBuffer sb = new StreamBuffer();
             final InputStream is = sb.getInputStream();
@@ -227,7 +227,7 @@ public class StreamBufferConcurrentReadersTest {
     @DisplayName("read(byte[]) and read() race for two buffered bytes — no exception, no byte lost")
     @Test
     public void read_arrayReaderAndByteReaderRace_noExceptionNoByteLost() throws Exception {
-        for (int run = 0; run < StreamBufferTest.iterations(3000, 50); run++) {
+        for (int run = 0; run < 3000; run++) {
             // arrange
             final StreamBuffer sb = new StreamBuffer();
             final InputStream is = sb.getInputStream();
@@ -288,7 +288,7 @@ public class StreamBufferConcurrentReadersTest {
         // waiting for ten bytes, it goes back to waiting and the byte reader stays blocked although
         // a byte is buffered. Passing the permit on when a waiter returns does not fix that, since
         // the woken waiter does not return; every waiter has to be woken.
-        for (int run = 0; run < StreamBufferTest.iterations(100, 10); run++) {
+        for (int run = 0; run < 100; run++) {
             // arrange
             final StreamBuffer sb = new StreamBuffer();
             final InputStream is = sb.getInputStream();
@@ -324,7 +324,7 @@ public class StreamBufferConcurrentReadersTest {
     public void readWrite_threeWritersThreeReaders_everyByteOnceInWriterOrder() throws Exception {
         final int writers = 3;
         final int perWriter = 80; // values w * perWriter + i stay below 256
-        for (int run = 0; run < StreamBufferTest.iterations(50, 3); run++) {
+        for (int run = 0; run < 50; run++) {
             // arrange
             final StreamBuffer sb = new StreamBuffer();
             sb.setMaxBufferElements(4); // let trim run while the readers read
@@ -581,8 +581,8 @@ public class StreamBufferConcurrentReadersTest {
             "one writer, fragmented writes of random size, four readers of 1429-byte records — every record whole and once")
     @Test
     public void readRecords_oneFragmentingWriterFourReaders_everyRecordWholeAndOnce() throws Exception {
-        final int perWriter = StreamBufferTest.iterations(400, 6);
-        for (int run = 0; run < StreamBufferTest.iterations(10, 1); run++) {
+        final int perWriter = 400;
+        for (int run = 0; run < 10; run++) {
             final StreamBuffer sb = new StreamBuffer();
             sb.setMaxBufferElements(8); // let trim run while the readers read
             final byte[] stream = new byte[perWriter * RECORD];
@@ -611,8 +611,8 @@ public class StreamBufferConcurrentReadersTest {
     @Test
     public void readRecords_threeWritersFourReaders_everyRecordWholeAndOnce() throws Exception {
         final int writers = 3;
-        final int perWriter = StreamBufferTest.iterations(300, 6);
-        for (int run = 0; run < StreamBufferTest.iterations(10, 1); run++) {
+        final int perWriter = 300;
+        for (int run = 0; run < 10; run++) {
             final StreamBuffer sb = new StreamBuffer();
             sb.setMaxBufferElements(8);
             final int seed = run;

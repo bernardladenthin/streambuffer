@@ -222,7 +222,7 @@ The `@GuardedBy("bufferLock")` lock discipline is gated separately by Error Pron
 build. The Checker Framework Lock Checker was evaluated as a further layer and deferred — see
 TODO.md "Formal verification".
 
-**Local commands** (OpenJML 21.0.29, pinned in the workflow; native Windows builds exist since 21.0.27;
+**Local commands** (OpenJML 21.0.30, pinned in the workflow; native Windows builds exist since 21.0.27;
 `<openjml>` = unzipped release dir, `<cp>` = output of
 `mvn dependency:build-classpath -Dmdep.outputFile=... -DincludeScope=compile`):
 
@@ -261,14 +261,14 @@ mvn -P jml-rac -Dopenjml.home=<openjml> -Dopenjml.jdk.java=<openjml>/jdk/bin/jav
 - Four class invariants live in the `.jml` (`0 <= availableBytes`, `0 <= positionAtCurrentBufferEntry`,
   `1 <= maxAllocationSize`, `0 <= maxObservedBytes`), checked by RAC. They depend on the **qualified**
   delegating calls in `SBInputStream`/`SBOutputStream` (`StreamBuffer.this.writeSingleByte(b)`): for an
-  unqualified call from an inner class, OpenJML RAC (21.0.29) checks the callee's invariant on the inner
+  unqualified call from an inner class, OpenJML RAC (21.0.30 still) checks the callee's invariant on the inner
   object (`NoSuchMethodError` on `SBOutputStream.JML$INV$$<n>()`, OpenJML/OpenJML#1012). Do not drop
   the qualifier. A false invariant fails the suite (negative control 2026-11-11: 14/14 errors).
 - RAC contracts reference only `\result`, parameters and **monotone** state: `isClosed()` (stays true),
   `getAvailableBytesExact()` after the close (can only fall), `getTotalBytesWritten()`/`getTotalBytesRead()`
   (only grow). Anything else can change between the method body and the postcondition check under
   concurrency and would fail spuriously. Exception clauses name `Exception` and test `instanceof`, since
-  a clause for a narrower type is evaluated with an unguarded cast for every exception
+  up to 21.0.29 a clause for a narrower type was evaluated with an unguarded cast for every exception
   (OpenJML/OpenJML#1050).
 - The read/write contracts sit on the private outer methods (`readSingleByte`, `readIntoArray`, the
   four-argument `writeFromArray`), declared in the `.jml`; every stream call goes through them.
@@ -287,20 +287,19 @@ mvn -P jml-rac -Dopenjml.home=<openjml> -Dopenjml.jdk.java=<openjml>/jdk/bin/jav
 - RAC forks OpenJML's OWN JVM (`-Dopenjml.jdk.java`), because the bundled JDK library specs pull
   in `org.jmlspecs.lang.internal.bigint`, a class present only in OpenJML's patched JDK image.
   The setup action also patches `jdk/release` to add the `JAVA_VERSION` key surefire needs to
-  fork that JVM (missing in 21.0.27/21.0.28, present again in 21.0.29; the guarded step is a no-op
+  fork that JVM (missing in 21.0.27/21.0.28, present again since 21.0.29; the guarded step is a no-op
   there and stays as a regression guard).
 - No bundled OpenJML JDK spec is deleted at install any more (fixups v3). Up to 21.0.28 two were
   broken under RAC and deleted by `.github/actions/setup-openjml`: `ArrayDeque.jml` (undeclared
   `containsNull`, fixed via [OpenJML/OpenJML#1012](https://github.com/OpenJML/OpenJML/issues/1012))
   and `atomic/AtomicLong.jml` (RAC read the private field `value` → `IllegalAccessError`, fixed by
   [OpenJML/Specs#29](https://github.com/OpenJML/Specs/pull/29) +
-  [OpenJML/OpenJML#982](https://github.com/OpenJML/OpenJML/pull/982)). Both fixes are in 21.0.29;
-  the suite passes against the unmodified distribution (285/285).
-- Under `-Pjml-rac` the stress loops of `StreamBufferTest` and the jqwik tries are scaled down
-  (`streambuffer.test.rac`, `jqwik.tries.default` 100): RAC prints a ~10 KB stack trace for every
-  `System.arraycopy`/`clone` (an uncompiled model method of the bundled JDK spec,
-  [OpenJML/OpenJML#1050](https://github.com/OpenJML/OpenJML/issues/1050)), and unscaled the job ran
-  into its timeout with every contract holding. Do not remove the scaling before a release fixes it.
+  [OpenJML/OpenJML#982](https://github.com/OpenJML/OpenJML/pull/982)). Both fixes are in 21.0.29
+  and later; the suite passes against the unmodified distribution (383 tests on 21.0.30).
+- Under `-Pjml-rac` the stress loops and the jqwik properties run at full size since OpenJML 21.0.30
+  (2:36 min locally). Up to 21.0.29 RAC printed a ~10 KB stack trace for every `System.arraycopy`/`clone`
+  ([OpenJML/OpenJML#1050](https://github.com/OpenJML/OpenJML/issues/1050)), so they were scaled down;
+  a RAC job that suddenly takes hours or writes GBs of log has that defect back.
 - RAC classes are class-file 65 and live only under `target/rac-classes` — they never enter the
   shipped jar, so the Java 8 bytecode floor is unaffected.
 

@@ -46,7 +46,9 @@ annotated, so everything below is genuinely still open.
   **Waiting on others:**
   - an Apalache release with apalache#3505 (merged 2026-11-12): then bump `APALACHE_VERSION` (A13,
     below);
-  - an OpenJML release with #1050 (fixed on `dev-21`): then drop the RAC scaling of the tests;
+  - a fixed release of the TLA+ tools after v1.7.4 (v1.8.0 is upstream's rolling pre-release: its jar
+    is replaced with every commit on their `master`, so it cannot be pinned by SHA-256): then re-check
+    `check.sh`'s counts, and `ConstCache*` (tlaplus issue 648) first;
   - jpf-core#664 (the `AtomicLong` model) and #665 (lambda type name vs. anonymous classes), opened
     2026-11-11: their CI waits for the maintainers' approval; once merged and pinned, the
     `AtomicLong` patch of the `jpf-interleavings` job can go.
@@ -639,8 +641,9 @@ annotated, so everything below is genuinely still open.
     semantics the clause only applies when the exception is an instance of `E`, so nothing should be
     reported. Confirmed: the call-site check casts without an `instanceof` guard when the predicate
     folds to `false` for the actual argument (`waitForAtLeast(1L)`), `JmlAssertionAdder.applyHelper`.
-    Harmless here (reported, not thrown, under `rac=exception`; the test stays green). To do: re-run
-    once a release carries the fix.
+    Harmless here (reported, not thrown, under `rac=exception`; the test stays green). **Fixed in
+    21.0.30** (2026-12-23: no such report in the whole RAC run any more). Optional now: write the
+    exception clauses of the `.jml` for their own types instead of `Exception` with `instanceof`.
   - **RAC prints a full stack trace per call for an uncompiled model method — confirmed OpenJML
     usability defect, reported in [OpenJML/OpenJML#1050](https://github.com/OpenJML/OpenJML/issues/1050)** (2026-10-19, same issue; 1000 `arraycopy` = 1000 traces, also
     on `dev-21`; compiling with `-quiet` silences it). Every `System.arraycopy` and `clone` under RAC logs
@@ -648,10 +651,10 @@ annotated, so everything below is genuinely still open.
     java.util.Arrays.equalArrays` plus a `NoSuchMethodError` stack trace (about 10 KB), once per
     call rather than once per clause. That is what made the concurrent-trim test take 7,344 s and
     21 GB of log; worked around by scaling the stress loops under `-Pjml-rac`
-    (`StreamBufferTest.iterations`) and running jqwik with 100 tries there. Once fixed upstream, the
-    scaling can go.
+    and running jqwik with 100 tries there. **Fixed in 21.0.30** (one line per clause, four in the
+    whole run); the scaling is gone, the full suite takes 2:36 min under RAC (2026-12-23).
   - **Report the unqualified-call trigger on [OpenJML/OpenJML#1012](https://github.com/OpenJML/OpenJML/issues/1012)
-    (owner action: a comment on an external repository).** RAC (21.0.29) checks the receiver
+    (owner action: a comment on an external repository).** RAC (21.0.30, re-checked 2026-12-23) checks the receiver
     invariant of an outer instance method called *without a qualifier* from an inner class on the
     inner object; this class works around it with qualified calls (`StreamBuffer.this.x()`, CLAUDE.md
     "Formal Verification"), and the four class invariants run. Minimal reproducer:
@@ -677,9 +680,8 @@ annotated, so everything below is genuinely still open.
     ~7 person-months for 328 LoC). Not gold-plating in principle — just expensive today; worth a
     re-scoping spike to see whether a *partial* invariant (e.g. non-negativity + position bounds
     proven on a static extraction of the read/write inner loops) is reachable more cheaply.
-  - **On every OpenJML upgrade:** once #1050 is fixed, drop the RAC scaling
-    (`streambuffer.test.rac` and `jqwik.tries.default` in the `jml-rac` profile,
-    `StreamBufferTest.iterations`).
+  - **On every OpenJML upgrade:** re-run the reproducer above; once it prints `done`, the qualified
+    calls in the inner streams are no longer needed for RAC.
   - **Evaluated and rejected 2026-09** (do not re-open without new facts) — deductive/model-checking
     alternatives beyond OpenJML: **KeY 3.0.0** — could
     re-prove the same static scope with archived `.proof` files, but proof replay is

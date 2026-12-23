@@ -112,7 +112,7 @@ public class StreamBufferVirtualThreadsTest {
     @DisplayName("64 virtual readers, 4 virtual writers of 1429-byte records — every record whole and once")
     @Test
     public void virtualThreads_manyReadersAndWriters_everyRecordOnce() throws Exception {
-        manyVirtualReadersAndWriters(new StreamBuffer(), StreamBufferTest.iterations(500, 10));
+        manyVirtualReadersAndWriters(new StreamBuffer(), 500);
     }
 
     @DisplayName("virtual threads with trim and a re-entrant write from the trim signal — every record once")
@@ -121,7 +121,7 @@ public class StreamBufferVirtualThreadsTest {
         final StreamBuffer sb = new StreamBuffer();
         sb.setMaxBufferElements(4);
         sb.addTrimStartSignal(new Semaphore(0));
-        manyVirtualReadersAndWriters(sb, StreamBufferTest.iterations(200, 5));
+        manyVirtualReadersAndWriters(sb, 200);
     }
 
     @DisplayName("virtual threads with a trim signal that spins while the writer holds the lock — every record once")
@@ -142,6 +142,6 @@ public class StreamBufferVirtualThreadsTest {
                 super.release();
             }
         });
-        manyVirtualReadersAndWriters(sb, StreamBufferTest.iterations(200, 5));
+        manyVirtualReadersAndWriters(sb, 200);
     }
 }
