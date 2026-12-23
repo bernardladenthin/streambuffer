@@ -71,6 +71,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   graph's edge count equal to JPF's transitions.
 
 ### Added
+- **CI refuses escape hatches in the proofs.** `common/check-proof-escapes` of bernardladenthin/actions
+  runs in `repository-checks` over the TLA+ modules and the JML contract: a construct that makes the
+  checker accept what it did not prove (`OMITTED`, `AXIOM`, `assume`, `skipesc` ...) fails the build
+  unless it is exempted with a reason. Today: 29 files, 0 escapes, no exemption.
 - **Several writers and closers in the detailed TLA+ model (roadmap A6 follow-up).**
   `StreamBuffer.tla` has `NW` writers and `NC` closers, each with its own steps and weak fairness;
   the writers share the bytes in commit order, a writer that finds none left stops. Every earlier

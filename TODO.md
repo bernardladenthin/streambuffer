@@ -131,10 +131,9 @@ annotated, so everything below is genuinely still open.
       1,530 traces accepted, every class trace with a committed write rejected. `check-graph.sh`
       runs the class control on its own (`class`) or the others without it (`controls-noclass`),
       `2c3d9ba`. Tables: `src/test/tla/README.md`.
-    - [ ] `common/check-proof-escapes` of bernardladenthin/actions (merged to its main with #29,
-      not in v1.2.3, the latest release): once released, a step in the
+    - [x] `common/check-proof-escapes` of bernardladenthin/actions v1.2.4 (2026-12-23): a step in the
       `repository-checks` job and a `proof-escapes` section in `.github/actions-config.json`
-      (today: 29 files, 0 escapes).
+      (29 files, 0 escapes).
     - [ ] `OffMod` into `SafeInv` of `StreamBufferRecords.tla` and `StreamBufferWait.tla`, so the
       proved `RecordsAligned` is about `t mod K` and not only the ghost `off`: `off < K` and
       `hold <= K` (`HoldLeft`) make it inductive; the obligation counts in `proof.sh` change.
