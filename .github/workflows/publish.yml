@@ -88,21 +88,21 @@ jobs:
         with:
           persist-credentials: false
       - name: Files equal their templates in bernardladenthin/actions
-        uses: bernardladenthin/actions/common/check-templates@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/common/check-templates@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
       - name: Release gate (every job gates both publish jobs, or release-gate-exemptions.txt says why)
-        uses: bernardladenthin/actions/common/check-release-gate@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/common/check-release-gate@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
       - name: Run scripts parse (bash -n over every bash run script of the workflows and actions)
-        uses: bernardladenthin/actions/common/check-run-scripts@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/common/check-run-scripts@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
       - name: Artifact timeouts (every upload/download-artifact step times out after ARTIFACT_TIMEOUT_MINUTES)
-        uses: bernardladenthin/actions/common/check-artifact-timeouts@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/common/check-artifact-timeouts@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
       - name: Dependabot (every update weekly on Saturday, grouped)
-        uses: bernardladenthin/actions/common/check-dependabot@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/common/check-dependabot@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
       - name: Proof escapes (no OMITTED, AXIOM, assume, skipesc ... in the TLA+ modules and the JML contract)
-        uses: bernardladenthin/actions/common/check-proof-escapes@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/common/check-proof-escapes@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
       - name: Maven versions (warns where a dependency or plugin differs from a sibling repository)
-        uses: bernardladenthin/actions/java/check-maven-versions@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/java/check-maven-versions@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
       - name: Publication wiring and release asset contract (dry run)
-        uses: bernardladenthin/actions/java/check-publication@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/java/check-publication@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
 
   # ---------------------------------------------------------------------------
   # GPG signing-key preflight: what maven-gpg-plugin does at deploy time, so a
@@ -121,7 +121,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: maven-central
     steps:
-      - uses: bernardladenthin/actions/common/verify-gpg-key@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+      - uses: bernardladenthin/actions/common/verify-gpg-key@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
         with:
           private-key: ${{ secrets.GPG_PRIVATE_KEY }}
           passphrase: ${{ secrets.GPG_PASSPHRASE }}
@@ -142,7 +142,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: bernardladenthin/actions/java/verify-signing-key-gradle@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+      - uses: bernardladenthin/actions/java/verify-signing-key-gradle@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
         with:
           private-key: ${{ secrets.GPG_PRIVATE_KEY }}
           passphrase: ${{ secrets.GPG_PASSPHRASE }}
@@ -156,7 +156,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: bernardladenthin/actions/java/maven-code-style@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+      - uses: bernardladenthin/actions/java/maven-code-style@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
         with:
           package-pattern: 'net\.ladenthin\.'
 
@@ -209,7 +209,7 @@ jobs:
       # unconditionally because a classpath JVM never loads them. Runs before the smoke test so an
       # unloadable class is reported as such instead of as a mysterious smoke failure.
       - name: Verify Java 8 bytecode (no class newer than major 52)
-        uses: bernardladenthin/actions/java/verify-bytecode@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/java/verify-bytecode@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
         with:
           max-major: "52"
           paths: |
@@ -224,7 +224,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Display CPU Info
-        uses: bernardladenthin/actions/common/print-host-info@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/common/print-host-info@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version-file: .java-version
@@ -246,7 +246,7 @@ jobs:
       # Echo the crash logs into the job log (workspace/policies/ci-test-diagnostics.md 3.1).
       - name: Print crash logs (on failure)
         if: failure()
-        uses: bernardladenthin/actions/java/print-crash-logs@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/java/print-crash-logs@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
         with:
           modules: .
       - name: Upload crash & surefire dumps
@@ -271,7 +271,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Display CPU Info
-        uses: bernardladenthin/actions/common/print-host-info@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/common/print-host-info@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with: { java-version-file: .java-version, distribution: temurin, cache: maven }
       - name: Test under vmlens
@@ -310,7 +310,7 @@ jobs:
           format: jacoco
         continue-on-error: true
       - name: Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: target/site/jacoco/jacoco.xml
@@ -360,7 +360,7 @@ jobs:
       # a release is tagged on.
       - name: Require a SNAPSHOT version
         if: inputs.publish_to_central
-        uses: bernardladenthin/actions/java/check-release-ref@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/java/check-release-ref@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
         with:
           channel: snapshot
 
@@ -375,7 +375,7 @@ jobs:
           persist-credentials: false
       # The tag names exactly the project version (v1.2.3 for 1.2.3), which is no SNAPSHOT.
       - name: Require the release version the tag names
-        uses: bernardladenthin/actions/java/check-release-ref@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/java/check-release-ref@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
         with:
           channel: release
 
@@ -425,7 +425,7 @@ jobs:
           MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
       - name: Finalize and secure the signed publication
         id: finalize
-        uses: bernardladenthin/actions/java/finalize-publication@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/java/finalize-publication@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
         with:
           channel: snapshot
 
@@ -441,7 +441,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: bernardladenthin/actions/java/publish-github@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+      - uses: bernardladenthin/actions/java/publish-github@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
         with:
           channel: snapshot
           assets-complete: ${{ needs.publish-snapshot.outputs.assets_complete }}
@@ -484,7 +484,7 @@ jobs:
           MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
       - name: Finalize and secure the signed publication
         id: finalize
-        uses: bernardladenthin/actions/java/finalize-publication@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/java/finalize-publication@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
         with:
           channel: release
 
@@ -497,7 +497,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: bernardladenthin/actions/java/publish-github@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+      - uses: bernardladenthin/actions/java/publish-github@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
         with:
           channel: release
           assets-complete: ${{ needs.publish-release.outputs.assets_complete }}
@@ -522,7 +522,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Transfer frozen artifacts (no rebuild, signing or validation polling)
-        uses: bernardladenthin/actions/java/publish-central@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/java/publish-central@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
         with:
           channel: snapshot
           assets-complete: ${{ needs.publish-snapshot.outputs.assets_complete }}
@@ -543,7 +543,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Transfer frozen artifacts (no rebuild, signing or validation polling)
-        uses: bernardladenthin/actions/java/publish-central@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+        uses: bernardladenthin/actions/java/publish-central@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
         with:
           channel: release
           assets-complete: ${{ needs.publish-release.outputs.assets_complete }}
@@ -561,7 +561,7 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      - uses: bernardladenthin/actions/java/attest-publication@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+      - uses: bernardladenthin/actions/java/attest-publication@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
         with:
           channel: snapshot
           assets-complete: ${{ needs.publish-snapshot.outputs.assets_complete }}
@@ -577,7 +577,7 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      - uses: bernardladenthin/actions/java/attest-publication@2b45d56114e7497aee8ebe03acbfa9ac3923fb32 # v1.2.4
+      - uses: bernardladenthin/actions/java/attest-publication@8588590dd153790c78a1cce1bfc0014cc7187452 # v1.2.5
         with:
           channel: release
           assets-complete: ${{ needs.publish-release.outputs.assets_complete }}

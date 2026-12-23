@@ -266,6 +266,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   so they hold under concurrency. A falsified copy of each failed the RAC run (negative controls).
 
 ### Changed
+- **japicmp-maven-plugin 1.0.0, awaitility 4.4.1 (test scope), pitest-maven 1.31.1, maven-source-plugin
+  3.5.0, git-commit-id-maven-plugin 10.1.1 and `codecov/codecov-action` v7.2.0**, the shared build tooling in
+  step with the sibling repositories.
+  japicmp's major version is a redesigned HTML report (`target/japicmp/`); the compatibility gate and its
+  configuration are unchanged.
 - **spotless-maven-plugin 3.12.0, `ossf/scorecard-action` v2.6.0, `github/codeql-action` v4.39.4 and
   `anthropics/claude-code-action` v1.0.286**, in step with the sibling repositories.
 - **`anthropics/claude-code-action` v1.0.278**, in step with the sibling repositories.
@@ -317,6 +322,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   stays a pull request of its own), on Saturday, so a week of updates is one merge and one run of
   the pipeline on `main`. `common/check-dependabot` in `repository-checks` holds the file to that
   rule, and every action and reusable workflow of bernardladenthin/actions is pinned at v1.2.1.
+- **bernardladenthin/actions v1.2.5.** Its reusable CodeQL workflow runs `github/codeql-action` v4.39.7, which
+  fixes GHSA-r4rr-x8p7-qv2x (tokens given to `codeql-action/init` could leak; none are given here), and its
+  OSV-Scanner, Gradle and release actions are current.
 - **bernardladenthin/actions v1.2.4.** Every action and reusable workflow of it is pinned at v1.2.4
   (from v1.2.3). Its `.gitattributes` template checks batch files (`*.bat`, `*.cmd`) out with CRLF, because
   cmd.exe can miss a label in a file with LF line ends; this repository has none today.
