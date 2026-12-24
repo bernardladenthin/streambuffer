@@ -213,7 +213,7 @@ therefore true by construction there, and the F279 defect is only shown by the b
 | `StreamBufferCounters.tla` | `read()`, single-byte writes | N = 2, 3, 4, 8, 12; any bytes (`IndInv`) | `SafeInv`, 375 obligations | `Condition2`, `Condition3` | the empty take without the re-check (F278), 10 steps |
 | `StreamBufferRecords.tla` | `read(b, 0, K)`, several writers and closers, any chunking | 2, 3, 4 readers with 2 writers and 2 closers, 2 readers with 3 and 3; any K and bytes (`SafeModInv`) | `SafeInv`, any readers, writers and closers, 572 obligations | `Records2`, `Chunks2` | a torn record with the two-phase read (#212), 6 steps |
 | `StreamBufferWait.tla` | every thread any number of calls, each `read(b, 0, K[r])` (`K[r] = 1` is `read()`) or `waitForAtLeast(M[r])`; several writers and closers, any chunking | 2, 3, 4 threads with 2 writers and 2 closers, 2 threads with 3 and 3; any read sizes, requests, bytes and calls (`SafeModInv`) | `SafeInv`, any threads, writers and closers, with spurious wake-ups, 709 obligations | TLAPS for any number of readers, writers and closers (`RefineWaitProof.tla` and its four parts, 3,345 obligations, spurious wake-ups included); TLC in all seven configurations of the current code (`Condition2`, `Condition3`, `Records2`, `Chunks2`, `Mixed2`, `WaitAndRead2`, `WaitChecked2`), two with spurious wake-ups (`SpuriousWaitChecked2`, `SpuriousMixed2`) and two with two writers and two closers (`Writers2Mixed2`, `Writers2WaitChecked2`) | `waitForAtLeast(M[r]) < M[r]` on an open buffer before `CheckedReturn`, 11 steps |
-| `StreamBufferWaitForeverLive.tla` | liveness with threads that call forever: with a closer, every call returns | TLC (`WaitForever*`, below) | `SpecRole => EveryCallReturns`, any threads, writers and closers, any budget of spurious wake-ups: 657 + 1,563 obligations | as `StreamBufferWait.tla` | with an endless writer and no close a reader starves, also with fair locks |
+| `StreamBufferWaitForeverLive.tla` | liveness with threads that call forever: with a closer, every call returns | TLC (`WaitForever*`, below) | `SpecRole => EveryCallReturns`, any threads, writers and closers, any budget of spurious wake-ups: 657 + 1,585 obligations | as `StreamBufferWait.tla` | with an endless writer and no close a reader starves, also with fair locks |
 | `StreamBufferWaitLive.tla` | liveness of `StreamBufferWait.tla`: with a closer, every call returns and all finish | 2 threads with 2 writers and 1 closer, 3 with 2 and 2: `LiveInv` inductive, `Pot` goes down with every step, a step until all are done | `FairSpec => <>AllDone`, any threads, writers and closers, any budget of spurious wake-ups: 704 + 627 + 1,211 obligations | as `StreamBufferWait.tla` | without `ClosedNoPark` a state of `SafeInv` has no step |
 
 **The abstractions.** The writer writes the bytes 1, 2, ... in order, and the FIFO hands them out
@@ -509,7 +509,7 @@ finitely many threads, writers and closers.
   `NatInduction`) gives the property from every state.
 
 Obligations: `StreamBufferWaitForeverEnabled.tla` 657 (the role actions are enabled where the
-proof needs them), `StreamBufferWaitForeverLiveProof.tla` 1,563 (with the two reads of the
+proof needs them), `StreamBufferWaitForeverLiveProof.tla` 1,585 (with the two reads of the
 wait as steps of their own; tlapm `342a744`, 2026-12-24). Negative controls (2026-11-13,
 not committed); each makes exactly the obligation fail that it should:
 

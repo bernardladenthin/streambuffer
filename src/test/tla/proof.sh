@@ -63,7 +63,7 @@ declare -A expected=(
   [RefineWaitReadersB]=1262
   [RefineWaitProof]=68
   [StreamBufferWaitForeverEnabled]=657
-  [StreamBufferWaitForeverLiveProof]=1563
+  [StreamBufferWaitForeverLiveProof]=1585
   [StreamBufferSignalProof]=28
 )
 failed=0

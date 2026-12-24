@@ -320,7 +320,7 @@ annotated, so everything below is genuinely still open.
     writer and closer), no lock fairness: TLC on `StreamBufferWaitForever.tla` (the abstraction
     with a ghost `Refill` of the call budget) and `StreamBufferForever.tla` (the detailed model, a
     thread calls again when done), and TLAPS for the abstraction and any number of threads, writers
-    and closers (`StreamBufferWaitForeverLiveProof.tla`, 1,563 + 657 obligations) under the
+    and closers (`StreamBufferWaitForeverLiveProof.tla`, 1,585 + 657 obligations) under the
     fairness by role. With an endless writer and no close a reader starves even with every thread
     step strongly fair (the bytes go to whoever commits first). The detailed model's readers have
     weak fairness now (was strong). Details, numbers, controls and limits in

@@ -391,7 +391,16 @@ LEMMA SReaderStart == ASSUME Inv, NEW r \in Readers, ReaderStart(r), UNCHANGED s
     <2>DTSca DTSca'
       BY <1>0, <2>1, FrDTSca
     <2>DTThr DTThr'
-      BY <1>0, <2>1, WantSame, Extra DEF DTThr, DTSca, ReaderStates, WantNow
+      <3>1 rpc' \in [Readers -> ReaderStates \ {"acquire"}]
+        BY <1>0, <2>1 DEF DTThr, ReaderStates
+      <3>2 want' \in [Readers -> Int]
+        BY <1>0, <2>1, WantSame DEF DTThr
+      <3>3 wres' \in [Readers -> Int]
+        BY <1>0, <2>1 DEF DTThr, DTSca
+      <3>4 wclosed' \in [Readers -> BOOLEAN]
+        BY <1>0, <2>1 DEF DTThr, DTSca
+      <3> QED
+        BY <1>0, <2>1, <3>1, <3>2, <3>3, <3>4 DEF DTThr
     <2>DWriter DWriter'
       BY <1>0, <2>1, FrDWriter
     <2>DBuf DBuf'
