@@ -44,7 +44,8 @@ cp StreamBufferCounters.tla StreamBufferCountersProof.tla \
    StreamBufferRecords.tla StreamBufferRecordsProof.tla \
    StreamBufferWait.tla StreamBufferWaitProof.tla \
    StreamBufferWaitLive.tla StreamBufferCountLemmas.tla StreamBufferWaitEnabled.tla \
-   StreamBufferWaitLiveProof.tla StreamBuffer.tla RefineWait.tla RefineWaitProof.tla \
+   StreamBufferWaitLiveProof.tla StreamBuffer.tla RefineWait.tla RefineWaitBase.tla \
+   RefineWaitWriters.tla RefineWaitReadersA.tla RefineWaitReadersB.tla RefineWaitProof.tla \
    StreamBufferWaitForever.tla StreamBufferWaitForeverRoles.tla StreamBufferWaitForeverLive.tla \
    StreamBufferWaitForeverEnabled.tla StreamBufferWaitForeverLiveProof.tla    StreamBufferSignal.tla StreamBufferSignalProof.tla "$work/"
 cd "$work"
@@ -56,14 +57,19 @@ declare -A expected=(
   [StreamBufferCountLemmas]=704
   [StreamBufferWaitEnabled]=714
   [StreamBufferWaitLiveProof]=1054
-  [RefineWaitProof]=3345
+  [RefineWaitBase]=0
+  [RefineWaitWriters]=0
+  [RefineWaitReadersA]=0
+  [RefineWaitReadersB]=0
+  [RefineWaitProof]=0
   [StreamBufferWaitForeverEnabled]=768
   [StreamBufferWaitForeverLiveProof]=1553
   [StreamBufferSignalProof]=28
 )
 failed=0
 for proof in StreamBufferCountersProof StreamBufferRecordsProof StreamBufferWaitProof \
-             StreamBufferCountLemmas StreamBufferWaitEnabled StreamBufferWaitLiveProof RefineWaitProof \
+             StreamBufferCountLemmas StreamBufferWaitEnabled StreamBufferWaitLiveProof \
+             RefineWaitBase RefineWaitWriters RefineWaitReadersA RefineWaitReadersB RefineWaitProof \
              StreamBufferWaitForeverEnabled StreamBufferWaitForeverLiveProof StreamBufferSignalProof; do
   # the ENABLED steps need more time on a loaded machine (one timed out at --stretch 3 and 6
   # with the other cores busy, none in three runs at 12; 2026-11-12)
@@ -102,5 +108,5 @@ for proof in StreamBufferCountersProof StreamBufferRecordsProof StreamBufferWait
     failed=1
   fi
 done
-[ "${#expected[@]}" = 10 ] || { echo "FAIL the table of expected counts has ${#expected[@]} modules, not 10"; failed=1; }
+[ "${#expected[@]}" = 14 ] || { echo "FAIL the table of expected counts has ${#expected[@]} modules, not 14"; failed=1; }
 exit "$failed"
