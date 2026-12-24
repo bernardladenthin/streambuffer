@@ -307,7 +307,7 @@ annotated, so everything below is genuinely still open.
       bounded search from `Init`: without the F278 re-check, with the two-phase read before #212,
       and with `waitForAtLeast` reading the count again before `CheckedReturn`.
     - **Link to the code:** TLAPS proves that `StreamBuffer.tla` with the current code refines
-      `StreamBufferWait.tla` for any number of readers, writers and closers (`RefineWaitProof.tla`, 3,345 obligations),
+      `StreamBufferWait.tla` for any number of readers, writers and closers (`RefineWaitProof.tla`, 3,360 obligations),
       so its safety results hold for the detailed model (liveness does not carry over: the
       refinement is of the specifications without fairness). TLC also checks the
       refinement of all three abstractions (`RefineCounters.tla`, `RefineRecords.tla`,
