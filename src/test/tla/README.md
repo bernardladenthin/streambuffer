@@ -396,6 +396,9 @@ above. With the ranges made non-empty, the torn record is found in 6 steps inste
   the safety proof. Since tlapm `342a744` the step from `A => B` to `ENABLED A => ENABLED B` needs
   `ENABLEDrules` (`ENABLEDaxioms` until then), and tlapm refuses it when the proof of `A => B`
   cites a lemma about actions: each such step starts with `SUFFICES ASSUME A PROVE B`.
+  And under a bounded declaration (`ASSUME NEW n \in Nat`) it takes no step as valid in every state,
+  so `PTL` misses its premises (upstream's soundness fixes of 2026-12-01): the temporal steps declare
+  `NEW n, n \in Nat`.
 - **CI:** tlapm has no tagged 1.6 release, and the rolling 1.6.0-pre asset is replaced with every
   tlapm commit, so a checksum pin would break. The scheduled job `tlaps-proofs` therefore builds tlapm
   from the pinned commit `ff40755` (opam, dune, `make release`, which also runs tlapm's own release

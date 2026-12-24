@@ -1321,8 +1321,10 @@ LEMMA StepOf ==
   PROVE NextF /\ ~Ret(r) /\ A
   OBVIOUS
 
+\* From here on r \in Threads and n \in Nat are facts of their own: under NEW r \in Threads tlapm
+\* takes no step of the proof as valid in every state, which PTL needs.
 LEMMA Case1 ==
-  ASSUME NEW r \in Threads, NEW n \in Nat
+  ASSUME NEW r, r \in Threads, NEW n, n \in Nat
   PROVE SpecRole => [](Base(r, n) /\ C1(r) /\ [][~Ret(r)]_vars => <>Goal(r, n))
   <1>1 Base(r, n) /\ C1(r) /\ [NextF]_vars /\ [~Ret(r)]_vars => (Base(r, n) /\ C1(r))' \/ Goal(r, n)'
     BY KeepCase DEF C1, RFree
@@ -1341,7 +1343,7 @@ LEMMA Case1 ==
     BY <1>1, <1>2, <1>3, FairParts, PTL
 
 LEMMA Case2 ==
-  ASSUME NEW r \in Threads, NEW n \in Nat
+  ASSUME NEW r, r \in Threads, NEW n, n \in Nat
   PROVE SpecRole => [](Base(r, n) /\ C2(r) /\ [][~Ret(r)]_vars => <>Goal(r, n))
   <1>1 Base(r, n) /\ C2(r) /\ [NextF]_vars /\ [~Ret(r)]_vars => (Base(r, n) /\ C2(r))' \/ Goal(r, n)'
     BY KeepCase DEF C2
@@ -1353,7 +1355,7 @@ LEMMA Case2 ==
     BY <1>1, <1>2, <1>3, FairParts, PTL
 
 LEMMA Case3 ==
-  ASSUME NEW r \in Threads, NEW n \in Nat
+  ASSUME NEW r, r \in Threads, NEW n, n \in Nat
   PROVE SpecRole => [](Base(r, n) /\ C3(r) /\ [][~Ret(r)]_vars => <>Goal(r, n))
   <1>1 Base(r, n) /\ C3(r) /\ [NextF]_vars /\ [~Ret(r)]_vars => (Base(r, n) /\ C3(r))' \/ Goal(r, n)'
     BY KeepCase DEF C3
@@ -1365,7 +1367,7 @@ LEMMA Case3 ==
     BY <1>1, <1>2, <1>3, FairParts, PTL
 
 LEMMA Case4 ==
-  ASSUME NEW r \in Threads, NEW n \in Nat
+  ASSUME NEW r, r \in Threads, NEW n, n \in Nat
   PROVE SpecRole => [](Base(r, n) /\ C4(r) /\ [][~Ret(r)]_vars => <>Goal(r, n))
   <1>1 Base(r, n) /\ C4(r) /\ [NextF]_vars /\ [~Ret(r)]_vars => (Base(r, n) /\ C4(r))' \/ Goal(r, n)'
     BY KeepCase DEF C4, FSig
@@ -1382,7 +1384,7 @@ LEMMA Case4 ==
     BY <1>1, <1>2, <1>3, FairParts, PTL
 
 LEMMA Case5 ==
-  ASSUME NEW r \in Threads, NEW n \in Nat
+  ASSUME NEW r, r \in Threads, NEW n, n \in Nat
   PROVE SpecRole => [](Base(r, n) /\ C5(r) /\ [][~Ret(r)]_vars => <>Goal(r, n))
   <1>1 Base(r, n) /\ C5(r) /\ [NextF]_vars /\ [~Ret(r)]_vars => (Base(r, n) /\ C5(r))' \/ Goal(r, n)'
     BY KeepCase DEF C5, FSig
@@ -1394,7 +1396,7 @@ LEMMA Case5 ==
     BY <1>1, <1>2, <1>3, FairParts, PTL
 
 LEMMA Case6 ==
-  ASSUME NEW r \in Threads, NEW n \in Nat
+  ASSUME NEW r, r \in Threads, NEW n, n \in Nat
   PROVE SpecRole => [](Base(r, n) /\ C6(r) /\ [][~Ret(r)]_vars => <>Goal(r, n))
   <1>1 Base(r, n) /\ C6(r) /\ [NextF]_vars /\ [~Ret(r)]_vars => (Base(r, n) /\ C6(r))' \/ Goal(r, n)'
     BY KeepCase DEF C6, FSig
@@ -1412,7 +1414,7 @@ LEMMA Case6 ==
 
 \* from every state in which r has not stopped, the measure goes down, or r returns
 LEMMA Lower ==
-  ASSUME NEW r \in Threads, NEW n \in Nat
+  ASSUME NEW r, r \in Threads, NEW n, n \in Nat
   PROVE SpecRole => [](Base(r, n) /\ [][~Ret(r)]_vars => <>Goal(r, n))
   <1>1 Base(r, n) => C1(r) \/ C2(r) \/ C3(r) \/ C4(r) \/ C5(r) \/ C6(r)
     BY Cover DEF Base
@@ -1458,7 +1460,7 @@ THEOREM LiveInvariantF == SpecRole => []LiveInv
 
 \* the liveness of r: every call of r returns, or r stopped
 THEOREM ForeverLivenessOf ==
-  ASSUME NEW r \in Threads
+  ASSUME NEW r, r \in Threads
   PROVE SpecRole => ([]<><<Ret(r)>>_vars \/ <>(rpc[r] = "done"))
   <1> DEFINE P(n) == SpecRole => [](Goal(r, n) => <><<Ret(r)>>_vars)
   <1> HIDE DEF P
@@ -1468,7 +1470,7 @@ THEOREM ForeverLivenessOf ==
         BY FMeasNat DEF Goal
       <3> QED
         BY <3>1, PTL DEF P
-    <2>2 ASSUME NEW n \in Nat PROVE P(n) => P(n + 1)
+    <2>2 ASSUME NEW n, n \in Nat PROVE P(n) => P(n + 1)
       <3>1 Goal(r, n + 1) => Goal(r, n) \/ Base(r, n)
         BY FMeasNat DEF Goal, Base
       <3>2 SpecRole => [](Base(r, n) /\ [][~Ret(r)]_vars => <>Goal(r, n))

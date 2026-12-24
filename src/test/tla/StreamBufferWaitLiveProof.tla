@@ -273,7 +273,16 @@ LEMMA PotDec == LiveInv /\ Next => Pot' < Pot
       <3>8 Pot' - Pot = (TP' - TP) + (GP' - GP)
         BY <3>1, PotSplit, <1>2, <1>3, <1>4, Fin
       <3>9 (TP' - TP) + (GP' - GP) < 0
-        BY ONLY <3>2, <3>4, <3>6, <3>7, <1>5, <1>6
+        <4>1 TP' - TP = RankF'[r] - RankF[r]
+          BY ONLY <3>2, <3>4, <1>5, <1>6
+        <4>2 GP' - GP = 10 * calls' - 10 * calls
+          BY ONLY <3>6, <1>5, <1>6
+        <4>3 RankF[r] \in Int /\ RankF'[r] \in Int /\ 10 * calls \in Int /\ 10 * calls' \in Int
+          BY ONLY <3>2, <1>5, <1>6
+        <4>4 (RankF'[r] - RankF[r]) + (10 * calls' - 10 * calls) < 0
+          BY ONLY <4>3, <3>7
+        <4> QED
+          BY ONLY <4>1, <4>2, <4>4
       <3> QED
         BY <3>8, <3>9, PotSplit, <1>2, <1>3, <1>4, Fin
     <2>2 CASE ThreadReread(r)
@@ -294,7 +303,16 @@ LEMMA PotDec == LiveInv /\ Next => Pot' < Pot
       <3>8 Pot' - Pot = (TP' - TP) + (GP' - GP)
         BY <3>1, PotSplit, <1>2, <1>3, <1>4, Fin
       <3>9 (TP' - TP) + (GP' - GP) < 0
-        BY ONLY <3>2, <3>4, <3>6, <3>7, <1>5, <1>6
+        <4>1 TP' - TP = RankF'[r] - RankF[r]
+          BY ONLY <3>2, <3>4, <1>5, <1>6
+        <4>2 GP' - GP = 10 * calls' - 10 * calls
+          BY ONLY <3>6, <1>5, <1>6
+        <4>3 RankF[r] \in Int /\ RankF'[r] \in Int /\ 10 * calls \in Int /\ 10 * calls' \in Int
+          BY ONLY <3>2, <1>5, <1>6
+        <4>4 (RankF'[r] - RankF[r]) + (10 * calls' - 10 * calls) < 0
+          BY ONLY <4>3, <3>7
+        <4> QED
+          BY ONLY <4>1, <4>2, <4>4
       <3> QED
         BY <3>8, <3>9, PotSplit, <1>2, <1>3, <1>4, Fin
     <2>12 CASE ThreadFastClosed(r)
@@ -320,7 +338,16 @@ LEMMA PotDec == LiveInv /\ Next => Pot' < Pot
       <3>8 Pot' - Pot = (TP' - TP) + (GP' - GP)
         BY <3>1, PotSplit, <1>2, <1>3, <1>4, Fin
       <3>9 (TP' - TP) + (GP' - GP) < 0
-        BY ONLY <3>2, <3>4, <3>6, <3>7, <1>5, <1>6
+        <4>1 TP' - TP = RankF'[r] - RankF[r]
+          BY ONLY <3>2, <3>4, <1>5, <1>6
+        <4>2 GP' - GP = 10 * calls' - 10 * calls
+          BY ONLY <3>6, <1>5, <1>6
+        <4>3 RankF[r] \in Int /\ RankF'[r] \in Int /\ 10 * calls \in Int /\ 10 * calls' \in Int
+          BY ONLY <3>2, <1>5, <1>6
+        <4>4 (RankF'[r] - RankF[r]) + (10 * calls' - 10 * calls) < 0
+          BY ONLY <4>3, <3>7
+        <4> QED
+          BY ONLY <4>1, <4>2, <4>4
       <3> QED
         BY <3>8, <3>9, PotSplit, <1>2, <1>3, <1>4, Fin
     <2>3 CASE ThreadWaitLock(r)
@@ -341,7 +368,16 @@ LEMMA PotDec == LiveInv /\ Next => Pot' < Pot
       <3>8 Pot' - Pot = (TP' - TP) + (GP' - GP)
         BY <3>1, PotSplit, <1>2, <1>3, <1>4, Fin
       <3>9 (TP' - TP) + (GP' - GP) < 0
-        BY ONLY <3>2, <3>4, <3>6, <3>7, <1>5, <1>6
+        <4>1 TP' - TP = RankF'[r] - RankF[r]
+          BY ONLY <3>2, <3>4, <1>5, <1>6
+        <4>2 GP' - GP = 10 * calls' - 10 * calls
+          BY ONLY <3>6, <1>5, <1>6
+        <4>3 RankF[r] \in Int /\ RankF'[r] \in Int /\ 10 * calls \in Int /\ 10 * calls' \in Int
+          BY ONLY <3>2, <1>5, <1>6
+        <4>4 (RankF'[r] - RankF[r]) + (10 * calls' - 10 * calls) < 0
+          BY ONLY <4>3, <3>7
+        <4> QED
+          BY ONLY <4>1, <4>2, <4>4
       <3> QED
         BY <3>8, <3>9, PotSplit, <1>2, <1>3, <1>4, Fin
     <2>4 CASE ThreadInc(r)
@@ -362,7 +398,16 @@ LEMMA PotDec == LiveInv /\ Next => Pot' < Pot
       <3>8 Pot' - Pot = (TP' - TP) + (GP' - GP)
         BY <3>1, PotSplit, <1>2, <1>3, <1>4, Fin
       <3>9 (TP' - TP) + (GP' - GP) < 0
-        BY ONLY <3>2, <3>4, <3>6, <3>7, <1>5, <1>6
+        <4>1 TP' - TP = RankF'[r] - RankF[r]
+          BY ONLY <3>2, <3>4, <1>5, <1>6
+        <4>2 GP' - GP = 10 * calls' - 10 * calls
+          BY ONLY <3>6, <1>5, <1>6
+        <4>3 RankF[r] \in Int /\ RankF'[r] \in Int /\ 10 * calls \in Int /\ 10 * calls' \in Int
+          BY ONLY <3>2, <1>5, <1>6
+        <4>4 (RankF'[r] - RankF[r]) + (10 * calls' - 10 * calls) < 0
+          BY ONLY <4>3, <3>7
+        <4> QED
+          BY ONLY <4>1, <4>2, <4>4
       <3> QED
         BY <3>8, <3>9, PotSplit, <1>2, <1>3, <1>4, Fin
     <2>5 CASE ThreadTest(r)
@@ -383,7 +428,16 @@ LEMMA PotDec == LiveInv /\ Next => Pot' < Pot
       <3>8 Pot' - Pot = (TP' - TP) + (GP' - GP)
         BY <3>1, PotSplit, <1>2, <1>3, <1>4, Fin
       <3>9 (TP' - TP) + (GP' - GP) < 0
-        BY ONLY <3>2, <3>4, <3>6, <3>7, <1>5, <1>6
+        <4>1 TP' - TP = RankF'[r] - RankF[r]
+          BY ONLY <3>2, <3>4, <1>5, <1>6
+        <4>2 GP' - GP = 10 * calls' - 10 * calls
+          BY ONLY <3>6, <1>5, <1>6
+        <4>3 RankF[r] \in Int /\ RankF'[r] \in Int /\ 10 * calls \in Int /\ 10 * calls' \in Int
+          BY ONLY <3>2, <1>5, <1>6
+        <4>4 (RankF'[r] - RankF[r]) + (10 * calls' - 10 * calls) < 0
+          BY ONLY <4>3, <3>7
+        <4> QED
+          BY ONLY <4>1, <4>2, <4>4
       <3> QED
         BY <3>8, <3>9, PotSplit, <1>2, <1>3, <1>4, Fin
     <2>13 CASE ThreadWaitClosed(r)
@@ -404,7 +458,16 @@ LEMMA PotDec == LiveInv /\ Next => Pot' < Pot
       <3>8 Pot' - Pot = (TP' - TP) + (GP' - GP)
         BY <3>1, PotSplit, <1>2, <1>3, <1>4, Fin
       <3>9 (TP' - TP) + (GP' - GP) < 0
-        BY ONLY <3>2, <3>4, <3>6, <3>7, <1>5, <1>6
+        <4>1 TP' - TP = RankF'[r] - RankF[r]
+          BY ONLY <3>2, <3>4, <1>5, <1>6
+        <4>2 GP' - GP = 10 * calls' - 10 * calls
+          BY ONLY <3>6, <1>5, <1>6
+        <4>3 RankF[r] \in Int /\ RankF'[r] \in Int /\ 10 * calls \in Int /\ 10 * calls' \in Int
+          BY ONLY <3>2, <1>5, <1>6
+        <4>4 (RankF'[r] - RankF[r]) + (10 * calls' - 10 * calls) < 0
+          BY ONLY <4>3, <3>7
+        <4> QED
+          BY ONLY <4>1, <4>2, <4>4
       <3> QED
         BY <3>8, <3>9, PotSplit, <1>2, <1>3, <1>4, Fin
     <2>6 CASE ThreadWaitReturn(r)
@@ -425,7 +488,16 @@ LEMMA PotDec == LiveInv /\ Next => Pot' < Pot
       <3>8 Pot' - Pot = (TP' - TP) + (GP' - GP)
         BY <3>1, PotSplit, <1>2, <1>3, <1>4, Fin
       <3>9 (TP' - TP) + (GP' - GP) < 0
-        BY ONLY <3>2, <3>4, <3>6, <3>7, <1>5, <1>6
+        <4>1 TP' - TP = RankF'[r] - RankF[r]
+          BY ONLY <3>2, <3>4, <1>5, <1>6
+        <4>2 GP' - GP = 10 * calls' - 10 * calls
+          BY ONLY <3>6, <1>5, <1>6
+        <4>3 RankF[r] \in Int /\ RankF'[r] \in Int /\ 10 * calls \in Int /\ 10 * calls' \in Int
+          BY ONLY <3>2, <1>5, <1>6
+        <4>4 (RankF'[r] - RankF[r]) + (10 * calls' - 10 * calls) < 0
+          BY ONLY <4>3, <3>7
+        <4> QED
+          BY ONLY <4>1, <4>2, <4>4
       <3> QED
         BY <3>8, <3>9, PotSplit, <1>2, <1>3, <1>4, Fin
     <2>7 CASE ThreadLock(r)
@@ -446,7 +518,16 @@ LEMMA PotDec == LiveInv /\ Next => Pot' < Pot
       <3>8 Pot' - Pot = (TP' - TP) + (GP' - GP)
         BY <3>1, PotSplit, <1>2, <1>3, <1>4, Fin
       <3>9 (TP' - TP) + (GP' - GP) < 0
-        BY ONLY <3>2, <3>4, <3>6, <3>7, <1>5, <1>6
+        <4>1 TP' - TP = RankF'[r] - RankF[r]
+          BY ONLY <3>2, <3>4, <1>5, <1>6
+        <4>2 GP' - GP = 10 * calls' - 10 * calls
+          BY ONLY <3>6, <1>5, <1>6
+        <4>3 RankF[r] \in Int /\ RankF'[r] \in Int /\ 10 * calls \in Int /\ 10 * calls' \in Int
+          BY ONLY <3>2, <1>5, <1>6
+        <4>4 (RankF'[r] - RankF[r]) + (10 * calls' - 10 * calls) < 0
+          BY ONLY <4>3, <3>7
+        <4> QED
+          BY ONLY <4>1, <4>2, <4>4
       <3> QED
         BY <3>8, <3>9, PotSplit, <1>2, <1>3, <1>4, Fin
     <2>8 CASE ThreadDecide(r)
@@ -467,7 +548,16 @@ LEMMA PotDec == LiveInv /\ Next => Pot' < Pot
       <3>8 Pot' - Pot = (TP' - TP) + (GP' - GP)
         BY <3>1, PotSplit, <1>2, <1>3, <1>4, Fin
       <3>9 (TP' - TP) + (GP' - GP) < 0
-        BY ONLY <3>2, <3>4, <3>6, <3>7, <1>5, <1>6
+        <4>1 TP' - TP = RankF'[r] - RankF[r]
+          BY ONLY <3>2, <3>4, <1>5, <1>6
+        <4>2 GP' - GP = 10 * calls' - 10 * calls
+          BY ONLY <3>6, <1>5, <1>6
+        <4>3 RankF[r] \in Int /\ RankF'[r] \in Int /\ 10 * calls \in Int /\ 10 * calls' \in Int
+          BY ONLY <3>2, <1>5, <1>6
+        <4>4 (RankF'[r] - RankF[r]) + (10 * calls' - 10 * calls) < 0
+          BY ONLY <4>3, <3>7
+        <4> QED
+          BY ONLY <4>1, <4>2, <4>4
       <3> QED
         BY <3>8, <3>9, PotSplit, <1>2, <1>3, <1>4, Fin
     <2>9 CASE ThreadCopy(r)
@@ -488,7 +578,16 @@ LEMMA PotDec == LiveInv /\ Next => Pot' < Pot
       <3>8 Pot' - Pot = (TP' - TP) + (GP' - GP)
         BY <3>1, PotSplit, <1>2, <1>3, <1>4, Fin
       <3>9 (TP' - TP) + (GP' - GP) < 0
-        BY <3>2, <3>4, <3>6, <3>7, <1>3, <1>4
+        <4>1 TP' - TP = RankF'[r] - RankF[r]
+          BY ONLY <3>2, <3>4, <1>5, <1>6
+        <4>2 GP' - GP = 10 * calls' - 10 * calls
+          BY ONLY <3>6, <1>5, <1>6
+        <4>3 RankF[r] \in Int /\ RankF'[r] \in Int /\ 10 * calls \in Int /\ 10 * calls' \in Int
+          BY ONLY <3>2, <1>5, <1>6
+        <4>4 (RankF'[r] - RankF[r]) + (10 * calls' - 10 * calls) < 0
+          BY ONLY <4>3, <3>7
+        <4> QED
+          BY ONLY <4>1, <4>2, <4>4
       <3> QED
         BY <3>8, <3>9, PotSplit, <1>2, <1>3, <1>4, Fin
     <2>10 CASE ThreadFinish(r)
@@ -527,7 +626,16 @@ LEMMA PotDec == LiveInv /\ Next => Pot' < Pot
       <3>8 Pot' - Pot = (TP' - TP) + (GP' - GP)
         BY <3>1, PotSplit, <1>2, <1>3, <1>4, Fin
       <3>9 (TP' - TP) + (GP' - GP) < 0
-        BY ONLY <3>2, <3>4, <3>6, <3>7, <1>5, <1>6
+        <4>1 TP' - TP = RankF'[r] - RankF[r]
+          BY ONLY <3>2, <3>4, <1>5, <1>6
+        <4>2 GP' - GP = 10 * calls' - 10 * calls
+          BY ONLY <3>6, <1>5, <1>6
+        <4>3 RankF[r] \in Int /\ RankF'[r] \in Int /\ 10 * calls \in Int /\ 10 * calls' \in Int
+          BY ONLY <3>2, <1>5, <1>6
+        <4>4 (RankF'[r] - RankF[r]) + (10 * calls' - 10 * calls) < 0
+          BY ONLY <4>3, <3>7
+        <4> QED
+          BY ONLY <4>1, <4>2, <4>4
       <3> QED
         BY <3>8, <3>9, PotSplit, <1>2, <1>3, <1>4, Fin
     <2> QED
@@ -612,7 +720,9 @@ THEOREM Liveness == FairSpec => Termination
         BY PotNatInv
       <3> QED
         BY <3>1, PTL DEF P
-    <2>2 ASSUME NEW n \in Nat PROVE P(n) => P(n + 1)
+    \* n \in Nat as a fact of its own: under NEW n \in Nat tlapm takes no step below as valid
+    \* in every state, which PTL needs
+    <2>2 ASSUME NEW n, n \in Nat PROVE P(n) => P(n + 1)
       <3> DEFINE P0 == LiveInv /\ Pot = n /\ ~AllDone
                  Q0 == (LiveInv /\ Pot < n) \/ AllDone
       <3>1 LiveInv /\ Pot < n + 1 => (LiveInv /\ Pot < n) \/ P0 \/ AllDone
