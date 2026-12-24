@@ -669,7 +669,6 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     # tlapm build about 10 min; proof.sh 71 min on 3 cores (measured 2026-12-24, tlapm 342a744)
-    # (2026-11-12), with the forever liveness proof 2866 s (2026-11-13, 4 local cores)
     timeout-minutes: 180
     env:
       # tlaplus/tlapm main of 2026-12-18 (merge of #363); its 1.6.0-pre asset had SHA-256
