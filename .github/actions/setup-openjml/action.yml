@@ -29,7 +29,7 @@ runs:
         path: ${{ runner.temp }}/openjml
         # spec-fixups-v3: bump this suffix whenever the fixup step below changes,
         # otherwise cached installs keep the previous fixup state.
-        # v3 deletes no bundled spec any more: OpenJML 21.0.29 ships the RAC fixes for
+        # v3 deletes no bundled spec any more: OpenJML ships the RAC fixes since 21.0.29 for
         # ArrayDeque.jml (dropped in v3, OpenJML/OpenJML#1012) and AtomicLong.jml (dropped in v2,
         # OpenJML/Specs#29); the RAC suite passes against both bundled files (285/285).
         key: openjml-ubuntu-x64-${{ inputs.version }}-${{ inputs.sha256 }}-spec-fixups-v3
@@ -50,8 +50,8 @@ runs:
     - name: Repair the bundled JDK release file (fixups v3)
       if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
-      # OpenJML 21.0.27's and 21.0.28's bundled jdk/release omit the JAVA_VERSION key (21.0.29 has
-      # it again, so this is a no-op there, kept as a guard against a regression). maven-surefire-plugin
+      # OpenJML 21.0.27's and 21.0.28's bundled jdk/release omit the JAVA_VERSION key (since 21.0.29
+      # it is there again, so this is a no-op, kept as a guard against a regression). maven-surefire-plugin
       # reads that key to fingerprint a forked <jvm> (SystemUtils.toJdkVersionFromReleaseFile);
       # without it the RAC job — which forks this exact JVM so the org.jmlspecs bigint runtime
       # class resolves — dies before any test with an NPE. Add the key if it is missing.

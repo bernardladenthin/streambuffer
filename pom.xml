@@ -979,23 +979,11 @@ SPDX-License-Identifier: Apache-2.0
                                 -->
                                 <junit.jupiter.execution.timeout.mode>disabled</junit.jupiter.execution.timeout.mode>
                                 <!--
-                                    Scales the stress loops of StreamBufferTest down (its
-                                    iterations(normal, underRac)): under RAC every System.arraycopy
-                                    and clone prints a ~10 KB stack trace for an uncompiled model
-                                    method of the bundled JDK spec, so the concurrent-trim test's
-                                    2 million writes took 7,344 s and 21 GB of log, far past this
-                                    job's timeout, with every contract holding. OpenJML/OpenJML#1050;
-                                    drop this and jqwik.tries.default below once a release fixes it.
+                                    Tells the two tests that read the plain class file (the lock
+                                    discipline and the trace recorder) that this one is RAC's; they
+                                    skip themselves.
                                 -->
                                 <streambuffer.test.rac>true</streambuffer.test.rac>
-                                <!--
-                                    The same cost for the jqwik properties: 5 properties at the
-                                    default 1000 tries took 434 s under RAC (8 vCPU). 100 tries
-                                    still drive every specified method through generated inputs.
-                                    jqwik reads this JUnit Platform configuration parameter from a
-                                    system property, like the timeout mode above.
-                                -->
-                                <jqwik.tries.default>100</jqwik.tries.default>
                             </systemPropertyVariables>
                             <!--
                                 This excludes list REPLACES the pluginManagement one (Maven merges
