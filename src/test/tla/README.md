@@ -405,7 +405,8 @@ above. With the ranges made non-empty, the torn record is found in 6 steps inste
   `NEW n, n \in Nat`.
 - **CI:** tlapm has no tagged 1.6 release, and the rolling 1.6.0-pre asset is replaced with every
   tlapm commit, so a checksum pin would break. The scheduled job `tlaps-proofs` therefore builds tlapm
-  from the pinned commit `342a744` (OCaml 5.5.2, the version tlapm's own CI builds it with; opam, dune, `make release`, which also runs tlapm's own release
+  from the pinned commit `b02ff33` (2026-12-24; it differs from `342a744`, with which the numbers
+  here were measured, in tlapm's own tests only; OCaml 5.5.2, the version tlapm's own CI builds it with; opam, dune, `make release`, which also runs tlapm's own release
   checks) and caches the tarball. Measured on 4 cores (2026-11-12, the job's steps replayed as a
   user without the cache): build about 10 min including the Isabelle download, `proof.sh` 622-1042 s
   in five runs for the three safety proofs, all obligations proved. With the liveness proof

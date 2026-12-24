@@ -671,10 +671,11 @@ jobs:
     # tlapm build about 10 min; proof.sh 71 min on 3 cores (measured 2026-12-24, tlapm 342a744)
     timeout-minutes: 180
     env:
-      # tlaplus/tlapm main of 2026-12-18 (merge of #363); its 1.6.0-pre asset had SHA-256
-      # 69f4850885ec9bbdb99c2e0947d945d2defccc0a26aef2d66ee73500188a37a7. OCaml is the version
+      # tlaplus/tlapm main of 2026-12-24. It differs from 342a744 (2026-12-18, whose 1.6.0-pre
+      # asset the proofs were adapted with, SHA-256
+      # 69f4850885ec9bbdb99c2e0947d945d2defccc0a26aef2d66ee73500188a37a7) in test/ only. OCaml is the version
       # tlapm's own CI builds that commit with. Its Z3 5.4.1 needs glibc 2.39 (Ubuntu 24.04).
-      TLAPM_SHA: "342a744003437958b7c80e11933a8eb55b8f83e3"
+      TLAPM_SHA: "b02ff33d8259c8925ffceb8f7b5a16f73043ce7d"
       OCAML_VERSION: "5.5.2"
       # the Isabelle archive deps/isabelle/dune.mk of that commit names (ISABELLE_VSN Isabelle2025)
       ISABELLE_ARCHIVE: "Isabelle2025_linux.tar.gz"

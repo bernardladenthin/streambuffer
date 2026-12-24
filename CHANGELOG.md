@@ -266,13 +266,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   so they hold under concurrency. A falsified copy of each failed the RAC run (negative controls).
 
 ### Changed
-- **Formal verification: tlapm `342a744` (2026-12-18, was `ff40755`) with OCaml 5.5.2 (was 5.2.1), and jpf-core
+- **Formal verification: tlapm `b02ff33` (2026-12-24, was `ff40755`) with OCaml 5.5.2 (was 5.2.1), and jpf-core
   `c517709` (was `e61e396`).** JPF explores exactly the states it did. The TLAPS proofs prove the same theorems
   and needed changes: tlapm's Z3 went from 4.8.9 to 5.4.1, for which a few large steps are split into small ones;
   the step from `A => B` to `ENABLED A => ENABLED B` uses `ENABLEDrules`; the steps for `PTL` declare
   `NEW n, n \in Nat` instead of `NEW n \in Nat` (tlapm's soundness fixes of 2026-12-01); and the refinement proof is
   in five modules, since tlapm needed over 8 GB of memory for it in one. `proof.sh` reports a tlapm that was
-  killed and goes on with the next module, instead of ending without a word.
+  killed and goes on with the next module, instead of ending without a word. (The proofs were adapted with
+  `342a744`; the two commits after it change tlapm's own tests only.)
 - **Formal verification: OpenJML 21.0.30 (from 21.0.29), and RAC runs the tests at full size.** The release
   fixes OpenJML/OpenJML#1050, whose stack trace per `System.arraycopy` made the unscaled suite take hours and
   write 21 GB of log. The stress loops and the jqwik properties had been cut down under `-Pjml-rac` for that
