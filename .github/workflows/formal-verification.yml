@@ -668,9 +668,9 @@ jobs:
     name: TLAPS proofs of the A13 invariants
     runs-on: ubuntu-latest
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    # tlapm build about 10 min; proof.sh with the refinement proof about 30 min on 4 cores
+    # tlapm build about 10 min; proof.sh 71 min on 3 cores (measured 2026-12-24, tlapm 342a744)
     # (2026-11-12), with the forever liveness proof 2866 s (2026-11-13, 4 local cores)
-    timeout-minutes: 120
+    timeout-minutes: 180
     env:
       # tlaplus/tlapm main of 2026-12-18 (merge of #363); its 1.6.0-pre asset had SHA-256
       # 69f4850885ec9bbdb99c2e0947d945d2defccc0a26aef2d66ee73500188a37a7. OCaml is the version
