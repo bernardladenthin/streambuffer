@@ -210,11 +210,11 @@ therefore true by construction there, and the F279 defect is only shown by the b
 
 | Abstraction | Slice | Apalache (fixed N) | TLAPS (any N) | Refinement (TLC) | Older code reaches a violation |
 |---|---|---|---|---|---|
-| `StreamBufferCounters.tla` | `read()`, single-byte writes | N = 2, 3, 4, 8, 12; any bytes (`IndInv`) | `SafeInv`, 349 obligations | `Condition2`, `Condition3` | the empty take without the re-check (F278), 10 steps |
-| `StreamBufferRecords.tla` | `read(b, 0, K)`, several writers and closers, any chunking | 2, 3, 4 readers with 2 writers and 2 closers, 2 readers with 3 and 3; any K and bytes (`SafeModInv`) | `SafeInv`, any readers, writers and closers, 554 obligations | `Records2`, `Chunks2` | a torn record with the two-phase read (#212), 6 steps |
-| `StreamBufferWait.tla` | every thread any number of calls, each `read(b, 0, K[r])` (`K[r] = 1` is `read()`) or `waitForAtLeast(M[r])`; several writers and closers, any chunking | 2, 3, 4 threads with 2 writers and 2 closers, 2 threads with 3 and 3; any read sizes, requests, bytes and calls (`SafeModInv`) | `SafeInv`, any threads, writers and closers, with spurious wake-ups, 709 obligations | TLAPS for any number of readers, writers and closers (`RefineWaitProof.tla`, 3,345 obligations, spurious wake-ups included); TLC in all seven configurations of the current code (`Condition2`, `Condition3`, `Records2`, `Chunks2`, `Mixed2`, `WaitAndRead2`, `WaitChecked2`), two with spurious wake-ups (`SpuriousWaitChecked2`, `SpuriousMixed2`) and two with two writers and two closers (`Writers2Mixed2`, `Writers2WaitChecked2`) | `waitForAtLeast(M[r]) < M[r]` on an open buffer before `CheckedReturn`, 11 steps |
-| `StreamBufferWaitForeverLive.tla` | liveness with threads that call forever: with a closer, every call returns | TLC (`WaitForever*`, below) | `SpecRole => EveryCallReturns`, any threads, writers and closers, any budget of spurious wake-ups: 768 + 1,553 obligations | as `StreamBufferWait.tla` | with an endless writer and no close a reader starves, also with fair locks |
-| `StreamBufferWaitLive.tla` | liveness of `StreamBufferWait.tla`: with a closer, every call returns and all finish | 2 threads with 2 writers and 1 closer, 3 with 2 and 2: `LiveInv` inductive, `Pot` goes down with every step, a step until all are done | `FairSpec => <>AllDone`, any threads, writers and closers, any budget of spurious wake-ups: 704 + 714 + 1,054 obligations | as `StreamBufferWait.tla` | without `ClosedNoPark` a state of `SafeInv` has no step |
+| `StreamBufferCounters.tla` | `read()`, single-byte writes | N = 2, 3, 4, 8, 12; any bytes (`IndInv`) | `SafeInv`, 375 obligations | `Condition2`, `Condition3` | the empty take without the re-check (F278), 10 steps |
+| `StreamBufferRecords.tla` | `read(b, 0, K)`, several writers and closers, any chunking | 2, 3, 4 readers with 2 writers and 2 closers, 2 readers with 3 and 3; any K and bytes (`SafeModInv`) | `SafeInv`, any readers, writers and closers, 572 obligations | `Records2`, `Chunks2` | a torn record with the two-phase read (#212), 6 steps |
+| `StreamBufferWait.tla` | every thread any number of calls, each `read(b, 0, K[r])` (`K[r] = 1` is `read()`) or `waitForAtLeast(M[r])`; several writers and closers, any chunking | 2, 3, 4 threads with 2 writers and 2 closers, 2 threads with 3 and 3; any read sizes, requests, bytes and calls (`SafeModInv`) | `SafeInv`, any threads, writers and closers, with spurious wake-ups, 709 obligations | TLAPS for any number of readers, writers and closers (`RefineWaitProof.tla` and its four parts, 3,360 obligations, spurious wake-ups included); TLC in all seven configurations of the current code (`Condition2`, `Condition3`, `Records2`, `Chunks2`, `Mixed2`, `WaitAndRead2`, `WaitChecked2`), two with spurious wake-ups (`SpuriousWaitChecked2`, `SpuriousMixed2`) and two with two writers and two closers (`Writers2Mixed2`, `Writers2WaitChecked2`) | `waitForAtLeast(M[r]) < M[r]` on an open buffer before `CheckedReturn`, 11 steps |
+| `StreamBufferWaitForeverLive.tla` | liveness with threads that call forever: with a closer, every call returns | TLC (`WaitForever*`, below) | `SpecRole => EveryCallReturns`, any threads, writers and closers, any budget of spurious wake-ups: 657 + 1,585 obligations | as `StreamBufferWait.tla` | with an endless writer and no close a reader starves, also with fair locks |
+| `StreamBufferWaitLive.tla` | liveness of `StreamBufferWait.tla`: with a closer, every call returns and all finish | 2 threads with 2 writers and 1 closer, 3 with 2 and 2: `LiveInv` inductive, `Pot` goes down with every step, a step until all are done | `FairSpec => <>AllDone`, any threads, writers and closers, any budget of spurious wake-ups: 704 + 627 + 1,211 obligations | as `StreamBufferWait.tla` | without `ClosedNoPark` a state of `SafeInv` has no step |
 
 **The abstractions.** The writer writes the bytes 1, 2, ... in order, and the FIFO hands them out
 in order, so the byte sequences reduce to counts:
@@ -318,7 +318,7 @@ does not halt while a step is possible; it assumes no fairness per thread or loc
 - **A step is possible until all are done** (`StreamBufferWaitEnabled.tla`). A lock holder can always
   go on, and no thread is parked once a closer is done (`ClosedNoPark`): that closer woke every
   parked thread after the close, and a thread that checks after the close does not park. For each
-  kind of step a deterministic witness action shows `ENABLED <<Next>>_vars` (`ENABLEDaxioms`).
+  kind of step a deterministic witness action shows `ENABLED <<Next>>_vars` (`ENABLEDrules`).
 - **An induction over `Pot`** (WF1 and `NatInduction`, as in tlapm's `SimpleEventuallyInt`).
 
 Apalache checks the same parts for fixed thread counts (`inductive.sh`). Its negative controls: a
@@ -330,7 +330,11 @@ the threads parked has no step (in `inductive.sh`).
 invariant `DInv` and is a step of `StreamBufferWait.tla` under the mapping of `RefineWait.tla`, or
 a stuttering step; with `Init` mapped to `Init`, `Spec => W!CSpec` for any finite set of readers
 and any numbers of writers and closers (writer i is the abstraction's writer i, closer c its closer
-c; 3,345 obligations, tlapm, 2026-11-24, with the finally block of the wait as a step of its own).
+c; 3,360 obligations, tlapm, 2026-12-24, with the finally block of the wait as a step of its own).
+The proof is in five modules, `RefineWaitBase.tla` (definitions and shared lemmas),
+`RefineWaitWriters.tla`, `RefineWaitReadersA.tla`, `RefineWaitReadersB.tla` (a lemma per step) and
+`RefineWaitProof.tla`: tlapm keeps memory for every obligation of the module it proves, and since
+`342a744` it was killed at over 8 GB with all of them in one; the largest part takes 5.1 GB.
 The abstraction's own invariant holds in the mapped state (the instantiated `StepSafe`) and gives
 what the detailed one lacks, such as a copying reader having its bytes buffered. `DInv` needs no
 sum over the FIFO: the writers write the bytes 1, 2, ... in commit order, so it describes each entry by
@@ -393,10 +397,15 @@ above. With the ranges made non-empty, the torn record is found in 6 steps inste
   it finds no witness for `ENABLED` of an action with an `IF` on the formula level (one witness
   action per branch); and expanding `ENABLED` in a context that extends `StreamBufferWaitLive.tla`
   crashes it (an assertion in `e_substitutive.ml`), so `StreamBufferWaitEnabled.tla` extends only
-  the safety proof.
+  the safety proof. Since tlapm `342a744` the step from `A => B` to `ENABLED A => ENABLED B` needs
+  `ENABLEDrules` (`ENABLEDaxioms` until then), and tlapm refuses it when the proof of `A => B`
+  cites a lemma about actions: each such step starts with `SUFFICES ASSUME A PROVE B`.
+  And under a bounded declaration (`ASSUME NEW n \in Nat`) it takes no step as valid in every state,
+  so `PTL` misses its premises (upstream's soundness fixes of 2026-12-01): the temporal steps declare
+  `NEW n, n \in Nat`.
 - **CI:** tlapm has no tagged 1.6 release, and the rolling 1.6.0-pre asset is replaced with every
   tlapm commit, so a checksum pin would break. The scheduled job `tlaps-proofs` therefore builds tlapm
-  from the pinned commit `ff40755` (opam, dune, `make release`, which also runs tlapm's own release
+  from the pinned commit `342a744` (OCaml 5.5.2, the version tlapm's own CI builds it with; opam, dune, `make release`, which also runs tlapm's own release
   checks) and caches the tarball. Measured on 4 cores (2026-11-12, the job's steps replayed as a
   user without the cache): build about 10 min including the Isabelle download, `proof.sh` 622-1042 s
   in five runs for the three safety proofs, all obligations proved. With the liveness proof
@@ -408,7 +417,10 @@ above. With the ranges made non-empty, the torn record is found in 6 steps inste
   leave backend provers running after it ends, which slowed the next module into timeouts, so
   `proof.sh` runs each tlapm in a process group of its own and kills it afterwards; the ENABLED
   steps run with `--stretch 12`. The 1.6.0-pre asset of that commit had SHA-256
-  `99db29f119cb6f43ffed653b212ba2d005e5bf8e242c53468876cb0d08da6bcc`.
+  `69f4850885ec9bbdb99c2e0947d945d2defccc0a26aef2d66ee73500188a37a7`. The times above are those
+  of `ff40755` (2026-11-10, Z3 4.8.9), the pin until 2026-12-24. `342a744` brings Z3 5.4.1, which
+  needs glibc 2.39 (Ubuntu 24.04), and found no proof for a few large steps within the time limit;
+  they are split into smaller ones with the types of the terms first.
 
 ## Liveness with threads that call forever (A13 follow-up)
 
@@ -496,9 +508,9 @@ finitely many threads, writers and closers.
 - **The measure is bounded by a constant**, so one induction over it (WF1 for each case,
   `NatInduction`) gives the property from every state.
 
-Obligations: `StreamBufferWaitForeverEnabled.tla` 768 (the role actions are enabled where the
-proof needs them), `StreamBufferWaitForeverLiveProof.tla` 1,553 (with the two reads of the
-wait as steps of their own, 2026-11-24). Negative controls (2026-11-13,
+Obligations: `StreamBufferWaitForeverEnabled.tla` 657 (the role actions are enabled where the
+proof needs them), `StreamBufferWaitForeverLiveProof.tla` 1,585 (with the two reads of the
+wait as steps of their own; tlapm `342a744`, 2026-12-24). Negative controls (2026-11-13,
 not committed); each makes exactly the obligation fail that it should:
 
 - a lemma `FALSE` added: only that one fails, so no backend derives `FALSE` from the
@@ -519,6 +531,8 @@ without the buffered bytes, and without the stale lock holders.
 - expanding ENABLED in a context with the temporal definitions of the liveness modules crashes
   tlapm (an assertion in `e_substitutive.ml`): the role actions are in a module of their own,
   `StreamBufferWaitForeverRoles.tla`.
+
+Both are still there in `342a744` (2026-12-24, on minimal modules).
 
 **Limits.**
 - The proof is about the abstraction. As for A13, liveness does not carry over by the refinement;

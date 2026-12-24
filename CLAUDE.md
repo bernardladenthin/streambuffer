@@ -169,7 +169,8 @@ deliberately not part of the synchronous Publish pipeline and never a required c
    code changes, change the model with it, and the abstractions, the mappings in the `Refine*.tla`
    modules and the proofs too (a new step of `StreamBufferWait.tla` also needs its rank in
    `StreamBufferWaitLive.tla` and a witness action in `StreamBufferWaitEnabled.tla`; a new step of
-   `StreamBuffer.tla` a lemma in `RefineWaitProof.tla`). `StreamBuffer.tla` must stay free of
+   `StreamBuffer.tla` a lemma in one of the parts of `RefineWaitProof.tla`: `RefineWaitWriters.tla`,
+   `RefineWaitReadersA.tla`, `RefineWaitReadersB.tla`; split because tlapm needs over 8 GB for them in one). `StreamBuffer.tla` must stay free of
    RECURSIVE operators (tlapm cannot parse them; `Flat` is a recursive function).
    An existential in an abstraction may range only over `a..b` that is never empty
    (`1..Bytes`, `0..left[r]`, `0..calls`, filter inside): Apalache 0.63.0 asserts the bounds of

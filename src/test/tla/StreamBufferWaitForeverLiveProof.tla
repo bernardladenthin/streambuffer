@@ -675,16 +675,20 @@ LEMMA ActWaitLock ==
     <2>2 FV(q) = (IF FPass(q) THEN 9 ELSE 4) /\ FV(q)' = (IF FPass(q) THEN 8 ELSE 3)
          /\ q \notin FBadSet' /\ FRank(q)' = 5
       BY <1>3, <1>4, <2>1, FVAt, FVAtP
+    <2>3 FMeas(r)' - FMeas(r) = -2 \/ FMeas(r)' - FMeas(r) = -3
+      BY ONLY <1>2, <1>3, <2>2
     <2> QED
-      BY <1>1, <1>2, <1>3, <2>2, Decide DEF FKeeps
+      BY <1>1, <2>3, Decide DEF FKeeps
   <1>5 CASE rpc[q] = "woken"
     <2>1 rpc'[q] = "test"
       BY <1>5 DEF ThreadWaitLock, Go, LiveInv, SafeInv, TypeOK
     <2>2 FV(q) = (IF FPass(q) THEN 9 ELSE 4) /\ FV(q)' = (IF FPass(q) THEN 7 ELSE 2)
          /\ q \notin FBadSet' /\ FRank(q)' = 4
       BY <1>3, <1>5, <2>1, FVAt, FVAtP
+    <2>3 FMeas(r)' - FMeas(r) = -4 \/ FMeas(r)' - FMeas(r) = -6
+      BY ONLY <1>2, <1>3, <2>2
     <2> QED
-      BY <1>1, <1>2, <1>3, <2>2, Decide DEF FKeeps
+      BY <1>1, <2>3, Decide DEF FKeeps
   <1> QED
     BY <1>4, <1>5 DEF ThreadWaitLock
 
@@ -1321,8 +1325,10 @@ LEMMA StepOf ==
   PROVE NextF /\ ~Ret(r) /\ A
   OBVIOUS
 
+\* From here on r \in Threads and n \in Nat are facts of their own: under NEW r \in Threads tlapm
+\* takes no step of the proof as valid in every state, which PTL needs.
 LEMMA Case1 ==
-  ASSUME NEW r \in Threads, NEW n \in Nat
+  ASSUME NEW r, r \in Threads, NEW n, n \in Nat
   PROVE SpecRole => [](Base(r, n) /\ C1(r) /\ [][~Ret(r)]_vars => <>Goal(r, n))
   <1>1 Base(r, n) /\ C1(r) /\ [NextF]_vars /\ [~Ret(r)]_vars => (Base(r, n) /\ C1(r))' \/ Goal(r, n)'
     BY KeepCase DEF C1, RFree
@@ -1341,7 +1347,7 @@ LEMMA Case1 ==
     BY <1>1, <1>2, <1>3, FairParts, PTL
 
 LEMMA Case2 ==
-  ASSUME NEW r \in Threads, NEW n \in Nat
+  ASSUME NEW r, r \in Threads, NEW n, n \in Nat
   PROVE SpecRole => [](Base(r, n) /\ C2(r) /\ [][~Ret(r)]_vars => <>Goal(r, n))
   <1>1 Base(r, n) /\ C2(r) /\ [NextF]_vars /\ [~Ret(r)]_vars => (Base(r, n) /\ C2(r))' \/ Goal(r, n)'
     BY KeepCase DEF C2
@@ -1353,7 +1359,7 @@ LEMMA Case2 ==
     BY <1>1, <1>2, <1>3, FairParts, PTL
 
 LEMMA Case3 ==
-  ASSUME NEW r \in Threads, NEW n \in Nat
+  ASSUME NEW r, r \in Threads, NEW n, n \in Nat
   PROVE SpecRole => [](Base(r, n) /\ C3(r) /\ [][~Ret(r)]_vars => <>Goal(r, n))
   <1>1 Base(r, n) /\ C3(r) /\ [NextF]_vars /\ [~Ret(r)]_vars => (Base(r, n) /\ C3(r))' \/ Goal(r, n)'
     BY KeepCase DEF C3
@@ -1365,7 +1371,7 @@ LEMMA Case3 ==
     BY <1>1, <1>2, <1>3, FairParts, PTL
 
 LEMMA Case4 ==
-  ASSUME NEW r \in Threads, NEW n \in Nat
+  ASSUME NEW r, r \in Threads, NEW n, n \in Nat
   PROVE SpecRole => [](Base(r, n) /\ C4(r) /\ [][~Ret(r)]_vars => <>Goal(r, n))
   <1>1 Base(r, n) /\ C4(r) /\ [NextF]_vars /\ [~Ret(r)]_vars => (Base(r, n) /\ C4(r))' \/ Goal(r, n)'
     BY KeepCase DEF C4, FSig
@@ -1382,7 +1388,7 @@ LEMMA Case4 ==
     BY <1>1, <1>2, <1>3, FairParts, PTL
 
 LEMMA Case5 ==
-  ASSUME NEW r \in Threads, NEW n \in Nat
+  ASSUME NEW r, r \in Threads, NEW n, n \in Nat
   PROVE SpecRole => [](Base(r, n) /\ C5(r) /\ [][~Ret(r)]_vars => <>Goal(r, n))
   <1>1 Base(r, n) /\ C5(r) /\ [NextF]_vars /\ [~Ret(r)]_vars => (Base(r, n) /\ C5(r))' \/ Goal(r, n)'
     BY KeepCase DEF C5, FSig
@@ -1394,7 +1400,7 @@ LEMMA Case5 ==
     BY <1>1, <1>2, <1>3, FairParts, PTL
 
 LEMMA Case6 ==
-  ASSUME NEW r \in Threads, NEW n \in Nat
+  ASSUME NEW r, r \in Threads, NEW n, n \in Nat
   PROVE SpecRole => [](Base(r, n) /\ C6(r) /\ [][~Ret(r)]_vars => <>Goal(r, n))
   <1>1 Base(r, n) /\ C6(r) /\ [NextF]_vars /\ [~Ret(r)]_vars => (Base(r, n) /\ C6(r))' \/ Goal(r, n)'
     BY KeepCase DEF C6, FSig
@@ -1412,7 +1418,7 @@ LEMMA Case6 ==
 
 \* from every state in which r has not stopped, the measure goes down, or r returns
 LEMMA Lower ==
-  ASSUME NEW r \in Threads, NEW n \in Nat
+  ASSUME NEW r, r \in Threads, NEW n, n \in Nat
   PROVE SpecRole => [](Base(r, n) /\ [][~Ret(r)]_vars => <>Goal(r, n))
   <1>1 Base(r, n) => C1(r) \/ C2(r) \/ C3(r) \/ C4(r) \/ C5(r) \/ C6(r)
     BY Cover DEF Base
@@ -1450,15 +1456,27 @@ LEMMA MeasBound ==
       BY <1>1, <2>1, <2>2
   <1>6 FRank(r) \in 0..8
     BY DEF FRank
+  <1>7 FW * FIP \in Nat /\ FW * (3 * Bytes + 3 * NW + 3 * NC + Spurious) \in Nat
+    BY <1>1, <1>3
+  <1>8 Buffered + 8 * FBad + 2 * FSumV + FRank(r) <= Bytes + 28 * FNT + 8
+    BY ONLY <1>1, <1>3, <1>6
+  <1>9 MB \in Nat
+    BY ONLY <1>1, <1>3, <1>7 DEF MB
+  <1>10 FMeas(r) = FW * FIP + (Buffered + 8 * FBad + 2 * FSumV + FRank(r))
+    BY ONLY <1>1, <1>6, <1>7 DEF FMeas
+  <1>11 MB = FW * (3 * Bytes + 3 * NW + 3 * NC + Spurious) + (Bytes + 28 * FNT + 8)
+    BY ONLY <1>1, <1>3, <1>7 DEF MB
+  <1>12 Buffered + 8 * FBad + 2 * FSumV + FRank(r) \in Int /\ Bytes + 28 * FNT + 8 \in Int
+    BY ONLY <1>1, <1>3, <1>6
   <1> QED
-    BY <1>1, <1>3, <1>5, <1>6 DEF FMeas, MB
+    BY ONLY <1>5, <1>7, <1>8, <1>9, <1>10, <1>11, <1>12
 
 THEOREM LiveInvariantF == SpecRole => []LiveInv
   BY LiveInit, LiveStepF, PTL DEF SpecRole
 
 \* the liveness of r: every call of r returns, or r stopped
 THEOREM ForeverLivenessOf ==
-  ASSUME NEW r \in Threads
+  ASSUME NEW r, r \in Threads
   PROVE SpecRole => ([]<><<Ret(r)>>_vars \/ <>(rpc[r] = "done"))
   <1> DEFINE P(n) == SpecRole => [](Goal(r, n) => <><<Ret(r)>>_vars)
   <1> HIDE DEF P
@@ -1468,11 +1486,11 @@ THEOREM ForeverLivenessOf ==
         BY FMeasNat DEF Goal
       <3> QED
         BY <3>1, PTL DEF P
-    <2>2 ASSUME NEW n \in Nat PROVE P(n) => P(n + 1)
+    <2>2 ASSUME NEW n, n \in Nat PROVE P(n) => P(n + 1)
       <3>1 Goal(r, n + 1) => Goal(r, n) \/ Base(r, n)
-        BY FMeasNat DEF Goal, Base
+        BY <2>2, FMeasNat DEF Goal, Base
       <3>2 SpecRole => [](Base(r, n) /\ [][~Ret(r)]_vars => <>Goal(r, n))
-        BY Lower
+        BY <2>2, Lower
       <3> QED
         BY <3>1, <3>2, PTL DEF P
     <2> QED

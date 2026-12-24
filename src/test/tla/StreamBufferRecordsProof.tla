@@ -503,7 +503,25 @@ LEMMA StepSafe == SafeInv /\ [Next]_vars => SafeInv'
       <3>1 TypeOK'
         OBVIOUS
       <3>2 Safety'
-        OBVIOUS
+        <4>1 NoEmptyTake'
+          OBVIOUS
+        <4>2 AvailLinearizable'
+          OBVIOUS
+        <4>3 RecordsAligned'
+          <5>1 hold[r] = K \/ closed
+            OBVIOUS
+          <5>2 CASE closed
+            BY <5>2
+          <5>3 CASE hold[r] = K /\ off = 0
+            BY <5>3
+          <5> QED
+            BY <5>1, <5>2, <5>3
+        <4>4 NoWriteAfterEof'
+          OBVIOUS
+        <4>5 EofOnlyWhenClosedAndEmpty'
+          OBVIOUS
+        <4> QED
+          BY <4>1, <4>2, <4>3, <4>4, <4>5
       <3>3 BufLock'
         OBVIOUS
       <3>4 HoldLeft'

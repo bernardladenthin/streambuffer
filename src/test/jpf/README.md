@@ -109,7 +109,7 @@ returned 1 before the close began` after 4,845 states (1 s). With the fix: **no 
 
 ## Why the AtomicLong patch
 
-jpf-core (pinned commit `e61e396087983cde00b1e4a5f4b3dde39c0f9f7f`) ships a 2014-era model class for
+jpf-core (pinned commit `c517709377c52fc91f04544fa8e3c2eaed9b3341`) ships a 2014-era model class for
 `java.util.concurrent.atomic.AtomicLong` that declares only legacy `attempt*` helpers, so a class
 under model check that calls `addAndGet` (as `StreamBuffer` does for its statistics counters) dies
 with `NoSuchMethodError` — even though jpf-core's native peer already implements those methods (they
@@ -126,7 +126,7 @@ From the repository root, with `target/classes` already built (`mvn -DskipTests 
 SB="$(pwd)"                       # streambuffer checkout
 WORK="$(mktemp -d)"
 git clone https://github.com/javapathfinder/jpf-core.git "$WORK/jpf-core"
-git -C "$WORK/jpf-core" checkout e61e396087983cde00b1e4a5f4b3dde39c0f9f7f
+git -C "$WORK/jpf-core" checkout c517709377c52fc91f04544fa8e3c2eaed9b3341
 # apply the AtomicLong model patch
 cp "$SB/src/test/jpf/jpf-model/java/util/concurrent/atomic/AtomicLong.java" \
    "$WORK/jpf-core/src/classes/modules/java.base/java/util/concurrent/atomic/AtomicLong.java"

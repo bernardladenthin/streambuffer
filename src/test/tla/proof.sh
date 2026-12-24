@@ -44,26 +44,32 @@ cp StreamBufferCounters.tla StreamBufferCountersProof.tla \
    StreamBufferRecords.tla StreamBufferRecordsProof.tla \
    StreamBufferWait.tla StreamBufferWaitProof.tla \
    StreamBufferWaitLive.tla StreamBufferCountLemmas.tla StreamBufferWaitEnabled.tla \
-   StreamBufferWaitLiveProof.tla StreamBuffer.tla RefineWait.tla RefineWaitProof.tla \
+   StreamBufferWaitLiveProof.tla StreamBuffer.tla RefineWait.tla RefineWaitBase.tla \
+   RefineWaitWriters.tla RefineWaitReadersA.tla RefineWaitReadersB.tla RefineWaitProof.tla \
    StreamBufferWaitForever.tla StreamBufferWaitForeverRoles.tla StreamBufferWaitForeverLive.tla \
    StreamBufferWaitForeverEnabled.tla StreamBufferWaitForeverLiveProof.tla    StreamBufferSignal.tla StreamBufferSignalProof.tla "$work/"
 cd "$work"
-# the obligations of each module (tlapm ff40755, 2026-11-25)
+# the obligations of each module (tlapm 342a744, 2026-12-24)
 declare -A expected=(
-  [StreamBufferCountersProof]=349
-  [StreamBufferRecordsProof]=554
+  [StreamBufferCountersProof]=375
+  [StreamBufferRecordsProof]=572
   [StreamBufferWaitProof]=709
   [StreamBufferCountLemmas]=704
-  [StreamBufferWaitEnabled]=714
-  [StreamBufferWaitLiveProof]=1054
-  [RefineWaitProof]=3345
-  [StreamBufferWaitForeverEnabled]=768
-  [StreamBufferWaitForeverLiveProof]=1553
+  [StreamBufferWaitEnabled]=627
+  [StreamBufferWaitLiveProof]=1211
+  [RefineWaitBase]=198
+  [RefineWaitWriters]=777
+  [RefineWaitReadersA]=1055
+  [RefineWaitReadersB]=1262
+  [RefineWaitProof]=68
+  [StreamBufferWaitForeverEnabled]=657
+  [StreamBufferWaitForeverLiveProof]=1585
   [StreamBufferSignalProof]=28
 )
 failed=0
 for proof in StreamBufferCountersProof StreamBufferRecordsProof StreamBufferWaitProof \
-             StreamBufferCountLemmas StreamBufferWaitEnabled StreamBufferWaitLiveProof RefineWaitProof \
+             StreamBufferCountLemmas StreamBufferWaitEnabled StreamBufferWaitLiveProof \
+             RefineWaitBase RefineWaitWriters RefineWaitReadersA RefineWaitReadersB RefineWaitProof \
              StreamBufferWaitForeverEnabled StreamBufferWaitForeverLiveProof StreamBufferSignalProof; do
   # the ENABLED steps need more time on a loaded machine (one timed out at --stretch 3 and 6
   # with the other cores busy, none in three runs at 12; 2026-11-12)
@@ -78,16 +84,23 @@ for proof in StreamBufferCountersProof StreamBufferRecordsProof StreamBufferWait
     > "$proof.log" 2>&1 &
   pid=$!
   wait "$pid"
+  status=$?
   kill -9 -- "-$pid" 2>/dev/null
   set -e
-  result="$(grep -E 'All [0-9]+ obligations proved|obligations failed' "$proof.log" | tail -1)"
+  result="$(grep -E 'All [0-9]+ obligations proved|obligations failed' "$proof.log" | tail -1 || true)"
   echo "$proof: $result"
   case "$result" in
     *"All ${expected[$proof]} obligations proved"*) ;;
     *"All "*" obligations proved"*)
       echo "FAIL $proof: expected ${expected[$proof]} obligations (a proof that changed: update the count with the reason)"
       failed=1 ;;
-    *) grep -B1 -A3 'Could not prove' "$proof.log" | head -40; failed=1 ;;
+    "") # no summary: tlapm crashed or was killed (137: out of memory, see README.md)
+      echo "FAIL $proof: tlapm ended with status $status and no result"
+      tail -5 "$proof.log"
+      failed=1 ;;
+    *) grep -E '^File .*, characters' "$proof.log" | head -40 || true
+      grep -B1 -A3 'Could not prove' "$proof.log" | head -40 || true
+      failed=1 ;;
   esac
   if grep -qiE '[0-9]+ (obligations? )?(omitted|missing)|missing proof' "$proof.log"; then
     echo "FAIL $proof: an omitted or missing proof"
@@ -95,5 +108,5 @@ for proof in StreamBufferCountersProof StreamBufferRecordsProof StreamBufferWait
     failed=1
   fi
 done
-[ "${#expected[@]}" = 10 ] || { echo "FAIL the table of expected counts has ${#expected[@]} modules, not 10"; failed=1; }
+[ "${#expected[@]}" = 14 ] || { echo "FAIL the table of expected counts has ${#expected[@]} modules, not 14"; failed=1; }
 exit "$failed"
