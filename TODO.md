@@ -320,7 +320,7 @@ annotated, so everything below is genuinely still open.
     writer and closer), no lock fairness: TLC on `StreamBufferWaitForever.tla` (the abstraction
     with a ghost `Refill` of the call budget) and `StreamBufferForever.tla` (the detailed model, a
     thread calls again when done), and TLAPS for the abstraction and any number of threads, writers
-    and closers (`StreamBufferWaitForeverLiveProof.tla`, 1,553 + 768 obligations) under the
+    and closers (`StreamBufferWaitForeverLiveProof.tla`, 1,563 + 657 obligations) under the
     fairness by role. With an endless writer and no close a reader starves even with every thread
     step strongly fair (the bytes go to whoever commits first). The detailed model's readers have
     weak fairness now (was strong). Details, numbers, controls and limits in
@@ -336,10 +336,10 @@ annotated, so everything below is genuinely still open.
       of threads: no rule from `\A q : P(q) ~> Q` to `(\E q : P(q)) ~> Q`).
     - [ ] The detailed model's forever liveness rests on TLC's bounded models; the refinement
       proof does not carry liveness.
-    - [ ] tlapm 1.6.0-pre (`ff40755`) quirks, both worked around and reproduced in minimal modules
+    - [ ] tlapm 1.6.0-pre (`ff40755`, and still `342a744`) quirks, both worked around and reproduced in minimal modules
       (README, "tlapm 1.6.0-pre quirks"): a lemma cannot be instantiated at a term inside ENABLED
       (probably tlapm#75, "ENABLED is not coalesced"); expanding ENABLED crashes
-      (`e_substitutive.ml`, line 143) when the module also has, unused,
+      (`e_substitutive.ml`, line 143, in `342a744` line 151) when the module also has, unused,
       `G(q) == CASE y = q -> 1 [] OTHER -> 0`, `GF == [q \in S |-> G(q)]` and `GK == GF' = GF`
       (no issue found). Report both on tlaplus/tlapm (the owner's to decide: an issue from the
       owner's account), then note the links here.
