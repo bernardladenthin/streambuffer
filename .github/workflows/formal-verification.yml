@@ -287,7 +287,7 @@ jobs:
     env:
       # Pinned jpf-core commit (no upstream releases exist). Bump deliberately; re-validate the
       # AtomicLong model patch on any bump (jpf-core has no release cadence to track).
-      JPF_SHA: "e61e396087983cde00b1e4a5f4b3dde39c0f9f7f"
+      JPF_SHA: "c517709377c52fc91f04544fa8e3c2eaed9b3341"
       # TLC for A18's graph check (the same pin as the tla-model job)
       TLA_TOOLS_VERSION: "v1.7.4"
       TLA_TOOLS_SHA256: "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
@@ -672,10 +672,11 @@ jobs:
     # (2026-11-12), with the forever liveness proof 2866 s (2026-11-13, 4 local cores)
     timeout-minutes: 120
     env:
-      # tlaplus/tlapm main of 2026-11-10 ("Add soundness test for ENABLED binder order"); its
-      # 1.6.0-pre asset had SHA-256 99db29f119cb6f43ffed653b212ba2d005e5bf8e242c53468876cb0d08da6bcc
-      TLAPM_SHA: "ff40755301b84455d368f9f8b13fe9fdb0bc9407"
-      OCAML_VERSION: "5.2.1"
+      # tlaplus/tlapm main of 2026-12-18 (merge of #363); its 1.6.0-pre asset had SHA-256
+      # 69f4850885ec9bbdb99c2e0947d945d2defccc0a26aef2d66ee73500188a37a7. OCaml is the version
+      # tlapm's own CI builds that commit with. Its Z3 5.4.1 needs glibc 2.39 (Ubuntu 24.04).
+      TLAPM_SHA: "342a744003437958b7c80e11933a8eb55b8f83e3"
+      OCAML_VERSION: "5.5.2"
       # the Isabelle archive deps/isabelle/dune.mk of that commit names (ISABELLE_VSN Isabelle2025)
       ISABELLE_ARCHIVE: "Isabelle2025_linux.tar.gz"
     steps:

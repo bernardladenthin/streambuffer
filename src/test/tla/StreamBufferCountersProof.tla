@@ -170,7 +170,35 @@ LEMMA StepSafe == SafeInv /\ [Next]_vars => SafeInv'
     <3> QED
       BY <3>1, <3>2, <3>3, <3>4, <3>5, <3>6, <3>7, <3>8, <3>9, <3>10, <3>11, <3>12, <3>13 DEF SafeInv
   <2>2 CASE ReaderReread(r)
-    BY <2>2 DEF ReaderReread, Go
+    <3> USE <2>2 DEF ReaderReread, Go
+    <3>1 TypeOK'
+      OBVIOUS
+    <3>2 Safety'
+      OBVIOUS
+    <3>3 BufLock'
+      OBVIOUS
+    <3>4 HoldInv'
+      OBVIOUS
+    <3>5 BufNonNeg'
+      OBVIOUS
+    <3>6 CopyHasByte'
+      OBVIOUS
+    <3>7 WaitLockInv'
+      OBVIOUS
+    <3>8 ParkedInv'
+      OBVIOUS
+    <3>9 RereadClosed'
+      OBVIOUS
+    <3>10 Ret0Empty'
+      OBVIOUS
+    <3>11 DoneEof'
+      OBVIOUS
+    <3>12 CloserInv'
+      OBVIOUS
+    <3>13 WriterInv'
+      OBVIOUS
+    <3> QED
+      BY <3>1, <3>2, <3>3, <3>4, <3>5, <3>6, <3>7, <3>8, <3>9, <3>10, <3>11, <3>12, <3>13 DEF SafeInv
   <2>3 CASE ReaderWaitLock(r)
     <3> USE <2>3 DEF ReaderWaitLock, Go
     <3>1 TypeOK'
