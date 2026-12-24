@@ -1472,9 +1472,9 @@ THEOREM ForeverLivenessOf ==
         BY <3>1, PTL DEF P
     <2>2 ASSUME NEW n, n \in Nat PROVE P(n) => P(n + 1)
       <3>1 Goal(r, n + 1) => Goal(r, n) \/ Base(r, n)
-        BY FMeasNat DEF Goal, Base
+        BY <2>2, FMeasNat DEF Goal, Base
       <3>2 SpecRole => [](Base(r, n) /\ [][~Ret(r)]_vars => <>Goal(r, n))
-        BY Lower
+        BY <2>2, Lower
       <3> QED
         BY <3>1, <3>2, PTL DEF P
     <2> QED

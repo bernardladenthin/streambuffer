@@ -580,14 +580,14 @@ LEMMA PotDec == LiveInv /\ Next => Pot' < Pot
       <3>9 (TP' - TP) + (GP' - GP) < 0
         <4>1 TP' - TP = RankF'[r] - RankF[r]
           BY ONLY <3>2, <3>4, <1>5, <1>6
-        <4>2 GP' - GP = 10 * calls' - 10 * calls
+        <4>2 GP' - GP < 0
           BY ONLY <3>6, <1>5, <1>6
-        <4>3 RankF[r] \in Int /\ RankF'[r] \in Int /\ 10 * calls \in Int /\ 10 * calls' \in Int
-          BY ONLY <3>2, <1>5, <1>6
-        <4>4 (RankF'[r] - RankF[r]) + (10 * calls' - 10 * calls) < 0
-          BY ONLY <4>3, <3>7
+        <4>3 RankF'[r] - RankF[r] <= 0
+          BY ONLY <3>2, <3>7
+        <4>4 TP' - TP \in Int /\ GP' - GP \in Int
+          BY ONLY <1>5, <1>6
         <4> QED
-          BY ONLY <4>1, <4>2, <4>4
+          BY ONLY <4>1, <4>2, <4>3, <4>4
       <3> QED
         BY <3>8, <3>9, PotSplit, <1>2, <1>3, <1>4, Fin
     <2>10 CASE ThreadFinish(r)
@@ -726,7 +726,7 @@ THEOREM Liveness == FairSpec => Termination
       <3> DEFINE P0 == LiveInv /\ Pot = n /\ ~AllDone
                  Q0 == (LiveInv /\ Pot < n) \/ AllDone
       <3>1 LiveInv /\ Pot < n + 1 => (LiveInv /\ Pot < n) \/ P0 \/ AllDone
-        BY PotNatInv
+        BY <2>2, PotNatInv
       <3>2 P0 /\ [Next]_vars => P0' \/ Q0'
         <4> SUFFICES ASSUME P0, [Next]_vars PROVE P0' \/ Q0'
           OBVIOUS
