@@ -387,7 +387,7 @@ jobs:
         run: |
           set -euo pipefail
           echo "### JPF exhaustive interleavings" >> "$GITHUB_STEP_SUMMARY"
-          # the states of each harness's search (jpf-core e61e396, 2026-11-25), as a lower bound:
+          # the states of each harness's search (jpf-core c517709 and e61e396 alike, 2026-12-24), as a lower bound:
           # a search that explores fewer states than this has lost schedules (a harness or a
           # setting that cut it down) and is no longer the check it was. A change of StreamBuffer
           # or a harness that lowers it updates the number here, with the reason in the commit.

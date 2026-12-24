@@ -318,7 +318,7 @@ does not halt while a step is possible; it assumes no fairness per thread or loc
 - **A step is possible until all are done** (`StreamBufferWaitEnabled.tla`). A lock holder can always
   go on, and no thread is parked once a closer is done (`ClosedNoPark`): that closer woke every
   parked thread after the close, and a thread that checks after the close does not park. For each
-  kind of step a deterministic witness action shows `ENABLED <<Next>>_vars` (`ENABLEDaxioms`).
+  kind of step a deterministic witness action shows `ENABLED <<Next>>_vars` (`ENABLEDrules`).
 - **An induction over `Pot`** (WF1 and `NatInduction`, as in tlapm's `SimpleEventuallyInt`).
 
 Apalache checks the same parts for fixed thread counts (`inductive.sh`). Its negative controls: a
@@ -393,7 +393,9 @@ above. With the ranges made non-empty, the torn record is found in 6 steps inste
   it finds no witness for `ENABLED` of an action with an `IF` on the formula level (one witness
   action per branch); and expanding `ENABLED` in a context that extends `StreamBufferWaitLive.tla`
   crashes it (an assertion in `e_substitutive.ml`), so `StreamBufferWaitEnabled.tla` extends only
-  the safety proof.
+  the safety proof. Since tlapm `342a744` the step from `A => B` to `ENABLED A => ENABLED B` needs
+  `ENABLEDrules` (`ENABLEDaxioms` until then), and tlapm refuses it when the proof of `A => B`
+  cites a lemma about actions: each such step starts with `SUFFICES ASSUME A PROVE B`.
 - **CI:** tlapm has no tagged 1.6 release, and the rolling 1.6.0-pre asset is replaced with every
   tlapm commit, so a checksum pin would break. The scheduled job `tlaps-proofs` therefore builds tlapm
   from the pinned commit `ff40755` (opam, dune, `make release`, which also runs tlapm's own release

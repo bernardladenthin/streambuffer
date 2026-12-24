@@ -9,7 +9,9 @@
 (* until every thread, writer and closer is done (ENABLED <<Next>>_vars),  *)
 (* with at least one closer. For each kind of possible step a              *)
 (* deterministic witness action D: ENABLED <<D>>_vars and D => Next, so    *)
-(* ENABLED <<Next>>_vars (ENABLEDaxioms). Used by                          *)
+(* ENABLED <<Next>>_vars (ENABLEDrules, whose premise may depend only on   *)
+(* facts about the current state: the SUFFICES of step 2 keeps the lemma   *)
+(* about actions out of it). Used by                                       *)
 (* StreamBufferWaitLiveProof.tla; kept apart from StreamBufferWaitLive.tla,*)
 (* since expanding ENABLED in a context that extends that module crashes   *)
 (* tlapm 1.6.0-pre.                                                        *)
@@ -298,436 +300,407 @@ LEMMA DCSigWakeImpl == ASSUME NEW c \in Closers, DCSigWake(c) PROVE CloserSigLoc
 LEMMA En1 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "start" /\ avail >= Want(x) /\ op[x] = "wait" PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DStartRet(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DStartRet, TypeOK, RetStop, Want, EndStop, Go, vars
-  <1>2 <<DStartRet(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DStartRet(x)>>_vars => <<Next>>_vars
-    BY DStartRetImpl DEF Next, ThreadStep, DStartRet
-  <1>5 (ENABLED <<DStartRet(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DStartRet(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DStartRet(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DStartRetImpl DEF Next, ThreadStep, DStartRet
+  <1>3 (ENABLED <<DStartRet(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadStart: from the guard of DStartGo, a step of Next
 LEMMA En2 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "start" /\ ~(avail >= Want(x) /\ op[x] = "wait") PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DStartGo(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DStartGo, TypeOK, Go, Want, vars
-  <1>2 <<DStartGo(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DStartGo(x)>>_vars => <<Next>>_vars
-    BY DStartGoImpl DEF Next, ThreadStep, DStartGo
-  <1>5 (ENABLED <<DStartGo(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DStartGo(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DStartGo(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DStartGoImpl DEF Next, ThreadStep, DStartGo
+  <1>3 (ENABLED <<DStartGo(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadReread: from the guard of DRereadRet, a step of Next
 LEMMA En3 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "reread" /\ op[x] = "wait" PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DRereadRet(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DRereadRet, TypeOK, RetStop, EndStop, Go, vars
-  <1>2 <<DRereadRet(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DRereadRet(x)>>_vars => <<Next>>_vars
-    BY DRereadRetImpl DEF Next, ThreadStep, DRereadRet
-  <1>5 (ENABLED <<DRereadRet(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DRereadRet(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DRereadRet(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DRereadRetImpl DEF Next, ThreadStep, DRereadRet
+  <1>3 (ENABLED <<DRereadRet(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadReread: from the guard of DRereadGo, a step of Next
 LEMMA En4 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "reread" /\ op[x] # "wait" PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DRereadGo(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DRereadGo, TypeOK, Go, vars
-  <1>2 <<DRereadGo(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DRereadGo(x)>>_vars => <<Next>>_vars
-    BY DRereadGoImpl DEF Next, ThreadStep, DRereadGo
-  <1>5 (ENABLED <<DRereadGo(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DRereadGo(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DRereadGo(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DRereadGoImpl DEF Next, ThreadStep, DRereadGo
+  <1>3 (ENABLED <<DRereadGo(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadTest: from the guard of DTestRet, a step of Next
 LEMMA En5 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "test" /\ wl = x /\ op[x] = "wait" /\ avail >= Want(x) /\ CheckedReturn PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DTestRet(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DTestRet, TypeOK, RetStop, Want, EndStop, Go, vars
-  <1>2 <<DTestRet(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DTestRet(x)>>_vars => <<Next>>_vars
-    BY DTestRetImpl DEF Next, ThreadStep, DTestRet
-  <1>5 (ENABLED <<DTestRet(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DTestRet(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DTestRet(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DTestRetImpl DEF Next, ThreadStep, DTestRet
+  <1>3 (ENABLED <<DTestRet(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadTest: from the guard of DTestWret, a step of Next
 LEMMA En6 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "test" /\ wl = x /\ op[x] = "wait" /\ avail >= Want(x) /\ ~CheckedReturn PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DTestWret(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DTestWret, TypeOK, Go, Want, vars
-  <1>2 <<DTestWret(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DTestWret(x)>>_vars => <<Next>>_vars
-    BY DTestWretImpl DEF Next, ThreadStep, DTestWret
-  <1>5 (ENABLED <<DTestWret(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DTestWret(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DTestWret(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DTestWretImpl DEF Next, ThreadStep, DTestWret
+  <1>3 (ENABLED <<DTestWret(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadTest: from the guard of DTestRead, a step of Next
 LEMMA En7 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "test" /\ wl = x /\ op[x] # "wait" /\ avail >= Want(x) PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DTestRead(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DTestRead, TypeOK, Go, Want, vars
-  <1>2 <<DTestRead(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DTestRead(x)>>_vars => <<Next>>_vars
-    BY DTestReadImpl DEF Next, ThreadStep, DTestRead
-  <1>5 (ENABLED <<DTestRead(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DTestRead(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DTestRead(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DTestReadImpl DEF Next, ThreadStep, DTestRead
+  <1>3 (ENABLED <<DTestRead(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadTest: from the guard of DTestClosed, a step of Next
 LEMMA En8 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "test" /\ wl = x /\ ~(avail >= Want(x)) PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DTestClosed(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DTestClosed, TypeOK, Go, Want, vars
-  <1>2 <<DTestClosed(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DTestClosed(x)>>_vars => <<Next>>_vars
-    BY DTestClosedImpl DEF Next, ThreadStep, DTestClosed
-  <1>5 (ENABLED <<DTestClosed(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DTestClosed(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DTestClosed(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DTestClosedImpl DEF Next, ThreadStep, DTestClosed
+  <1>3 (ENABLED <<DTestClosed(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadWaitReturn: from the guard of DWaitReturn, a step of Next
 LEMMA En9 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "wret" /\ wl = x PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DWaitReturn(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DWaitReturn, TypeOK, RetStop, EndStop, Go, vars
-  <1>2 <<DWaitReturn(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DWaitReturn(x)>>_vars => <<Next>>_vars
-    BY DWaitReturnImpl DEF Next, ThreadStep, DWaitReturn
-  <1>5 (ENABLED <<DWaitReturn(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DWaitReturn(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DWaitReturn(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DWaitReturnImpl DEF Next, ThreadStep, DWaitReturn
+  <1>3 (ENABLED <<DWaitReturn(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadDecide: from the guard of DDecideCopy, a step of Next
 LEMMA En10 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "decide" /\ bl = x /\ (avail >= K[x] \/ (closed /\ avail > 0)) PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DDecideCopy(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DDecideCopy, TypeOK, Go, Min, vars
-  <1>2 <<DDecideCopy(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DDecideCopy(x)>>_vars => <<Next>>_vars
-    BY DDecideCopyImpl DEF Next, ThreadStep, DDecideCopy
-  <1>5 (ENABLED <<DDecideCopy(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DDecideCopy(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DDecideCopy(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DDecideCopyImpl DEF Next, ThreadStep, DDecideCopy
+  <1>3 (ENABLED <<DDecideCopy(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadDecide: from the guard of DDecideBack, a step of Next
 LEMMA En11 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "decide" /\ bl = x /\ ~(avail >= K[x] \/ (closed /\ avail > 0)) PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DDecideBack(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DDecideBack, TypeOK, Go, vars
-  <1>2 <<DDecideBack(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DDecideBack(x)>>_vars => <<Next>>_vars
-    BY DDecideBackImpl DEF Next, ThreadStep, DDecideBack
-  <1>5 (ENABLED <<DDecideBack(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DDecideBack(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DDecideBack(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DDecideBackImpl DEF Next, ThreadStep, DDecideBack
+  <1>3 (ENABLED <<DDecideBack(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadCopy: from the guard of DCopy, a step of Next
 LEMMA En12 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "copy" /\ bl = x /\ Buffered >= 1 /\ left[x] >= 1 PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DCopy(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DCopy, TypeOK, Go, Buffered, InFlight, vars
-  <1>2 <<DCopy(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DCopy(x)>>_vars => <<Next>>_vars
-    BY DCopyImpl DEF Next, ThreadStep, DCopy
-  <1>5 (ENABLED <<DCopy(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DCopy(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DCopy(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DCopyImpl DEF Next, ThreadStep, DCopy
+  <1>3 (ENABLED <<DCopy(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadFinish: from the guard of DFinish, a step of Next
 LEMMA En13 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "finish" /\ bl = x PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DFinish(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DFinish, TypeOK, EndStop, Go, vars
-  <1>2 <<DFinish(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DFinish(x)>>_vars => <<Next>>_vars
-    BY DFinishImpl DEF Next, ThreadStep, DFinish
-  <1>5 (ENABLED <<DFinish(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DFinish(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DFinish(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DFinishImpl DEF Next, ThreadStep, DFinish
+  <1>3 (ENABLED <<DFinish(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadRet0: from the guard of DRet0, a step of Next
 LEMMA En14 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "ret0" PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DRet0(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DRet0, TypeOK, EndStop, Go, vars
-  <1>2 <<DRet0(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DRet0(x)>>_vars => <<Next>>_vars
-    BY DRet0Impl DEF Next, ThreadStep, DRet0
-  <1>5 (ENABLED <<DRet0(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DRet0(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DRet0(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DRet0Impl DEF Next, ThreadStep, DRet0
+  <1>3 (ENABLED <<DRet0(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadWaitLock: from the guard of DWaitLock, a step of Next
 LEMMA En15 == ASSUME NEW x \in Threads, TypeOK, rpc[x] \in {"lockwait", "woken"} /\ wl = None PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DWaitLock(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DWaitLock, TypeOK, Go, vars
-  <1>2 <<DWaitLock(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DWaitLock(x)>>_vars => <<Next>>_vars
-    BY DWaitLockImpl DEF Next, ThreadStep, DWaitLock
-  <1>5 (ENABLED <<DWaitLock(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DWaitLock(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DWaitLock(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DWaitLockImpl DEF Next, ThreadStep, DWaitLock
+  <1>3 (ENABLED <<DWaitLock(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadInc: from the guard of DInc, a step of Next
 LEMMA En16 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "inc" PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DInc(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DInc, TypeOK, Go, vars
-  <1>2 <<DInc(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DInc(x)>>_vars => <<Next>>_vars
-    BY DIncImpl DEF Next, ThreadStep, DInc
-  <1>5 (ENABLED <<DInc(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DInc(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DInc(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DIncImpl DEF Next, ThreadStep, DInc
+  <1>3 (ENABLED <<DInc(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadLock: from the guard of DLock, a step of Next
 LEMMA En17 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "lock" /\ bl = None PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DLock(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DLock, TypeOK, Go, vars
-  <1>2 <<DLock(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DLock(x)>>_vars => <<Next>>_vars
-    BY DLockImpl DEF Next, ThreadStep, DLock
-  <1>5 (ENABLED <<DLock(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DLock(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DLock(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DLockImpl DEF Next, ThreadStep, DLock
+  <1>3 (ENABLED <<DLock(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* WriterWrite: from the guard of DWriteFail, a step of Next
 LEMMA En18 == ASSUME NEW i \in Writers, TypeOK, wpc[i] = "write" /\ bl = None /\ closed PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DWriteFail(i)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DWriteFail, TypeOK, Go, WGo, vars
-  <1>2 <<DWriteFail(i)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DWriteFail(i)>>_vars => <<Next>>_vars
-    BY DWriteFailImpl DEF Next, DWriteFail
-  <1>5 (ENABLED <<DWriteFail(i)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DWriteFail(i)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DWriteFail(i)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DWriteFailImpl DEF Next, DWriteFail
+  <1>3 (ENABLED <<DWriteFail(i)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* WriterWrite: from the guard of DWriteDone, a step of Next
 LEMMA En19 == ASSUME NEW i \in Writers, TypeOK, wpc[i] = "write" /\ bl = None /\ ~closed /\ w >= Bytes PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DWriteDone(i)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DWriteDone, TypeOK, Go, WGo, vars
-  <1>2 <<DWriteDone(i)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DWriteDone(i)>>_vars => <<Next>>_vars
-    BY DWriteDoneImpl DEF Next, DWriteDone
-  <1>5 (ENABLED <<DWriteDone(i)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DWriteDone(i)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DWriteDone(i)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DWriteDoneImpl DEF Next, DWriteDone
+  <1>3 (ENABLED <<DWriteDone(i)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* WriterWrite: from the guard of DWriteAll, a step of Next
 LEMMA En20 == ASSUME NEW i \in Writers, TypeOK, wpc[i] = "write" /\ bl = None /\ ~closed /\ ~(w >= Bytes) PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DWriteAll(i)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DWriteAll, TypeOK, Go, WGo, vars
-  <1>2 <<DWriteAll(i)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DWriteAll(i)>>_vars => <<Next>>_vars
-    BY DWriteAllImpl DEF Next, DWriteAll
-  <1>5 (ENABLED <<DWriteAll(i)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DWriteAll(i)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DWriteAll(i)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DWriteAllImpl DEF Next, DWriteAll
+  <1>3 (ENABLED <<DWriteAll(i)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* WriterSigLock: from the guard of DSigNone, a step of Next
 LEMMA En21 == ASSUME NEW i \in Writers, TypeOK, wpc[i] = "siglock" /\ parked = {} PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DSigNone(i)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DSigNone, TypeOK, Go, WGo, WriterNext, vars
-  <1>2 <<DSigNone(i)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DSigNone(i)>>_vars => <<Next>>_vars
-    BY DSigNoneImpl DEF Next, DSigNone
-  <1>5 (ENABLED <<DSigNone(i)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DSigNone(i)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DSigNone(i)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DSigNoneImpl DEF Next, DSigNone
+  <1>3 (ENABLED <<DSigNone(i)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* WriterSigLock: from the guard of DSigWake, a step of Next
 LEMMA En22 == ASSUME NEW i \in Writers, TypeOK, wpc[i] = "siglock" /\ parked # {} /\ wl = None PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DSigWake(i)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DSigWake, TypeOK, Go, WGo, WriterNext, vars
-  <1>2 <<DSigWake(i)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DSigWake(i)>>_vars => <<Next>>_vars
-    BY DSigWakeImpl DEF Next, DSigWake
-  <1>5 (ENABLED <<DSigWake(i)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DSigWake(i)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DSigWake(i)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DSigWakeImpl DEF Next, DSigWake
+  <1>3 (ENABLED <<DSigWake(i)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* CloserClose: from the guard of DClose, a step of Next
 LEMMA En23 == ASSUME NEW c \in Closers, TypeOK, cpc[c] = "close" /\ bl = None PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DClose(c)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DClose, TypeOK, Go, CGo, vars
-  <1>2 <<DClose(c)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DClose(c)>>_vars => <<Next>>_vars
-    BY DCloseImpl DEF Next, DClose
-  <1>5 (ENABLED <<DClose(c)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DClose(c)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DClose(c)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DCloseImpl DEF Next, DClose
+  <1>3 (ENABLED <<DClose(c)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* CloserSigLock: from the guard of DCSigNone, a step of Next
 LEMMA En24 == ASSUME NEW c \in Closers, TypeOK, cpc[c] = "siglock" /\ parked = {} PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DCSigNone(c)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DCSigNone, TypeOK, Go, CGo, vars
-  <1>2 <<DCSigNone(c)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DCSigNone(c)>>_vars => <<Next>>_vars
-    BY DCSigNoneImpl DEF Next, DCSigNone
-  <1>5 (ENABLED <<DCSigNone(c)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DCSigNone(c)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DCSigNone(c)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DCSigNoneImpl DEF Next, DCSigNone
+  <1>3 (ENABLED <<DCSigNone(c)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* CloserSigLock: from the guard of DCSigWake, a step of Next
 LEMMA En25 == ASSUME NEW c \in Closers, TypeOK, cpc[c] = "siglock" /\ parked # {} /\ wl = None PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DCSigWake(c)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DCSigWake, TypeOK, Go, CGo, vars
-  <1>2 <<DCSigWake(c)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DCSigWake(c)>>_vars => <<Next>>_vars
-    BY DCSigWakeImpl DEF Next, DCSigWake
-  <1>5 (ENABLED <<DCSigWake(c)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DCSigWake(c)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DCSigWake(c)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DCSigWakeImpl DEF Next, DCSigWake
+  <1>3 (ENABLED <<DCSigWake(c)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadFastClosed: from the guard of DFastClosed, a step of Next
 LEMMA En26 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "fastclosed" PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DFastClosed(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DFastClosed, TypeOK, Go, vars
-  <1>2 <<DFastClosed(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DFastClosed(x)>>_vars => <<Next>>_vars
-    BY DFastClosedImpl DEF Next, ThreadStep, DFastClosed
-  <1>5 (ENABLED <<DFastClosed(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DFastClosed(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DFastClosed(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DFastClosedImpl DEF Next, ThreadStep, DFastClosed
+  <1>3 (ENABLED <<DFastClosed(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadWaitClosed: from the guard of DWCWret, a step of Next
 LEMMA En27 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "waitclosed" /\ wl = x /\ closed /\ op[x] = "wait" PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DWCWret(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DWCWret, TypeOK, Go, vars
-  <1>2 <<DWCWret(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DWCWret(x)>>_vars => <<Next>>_vars
-    BY DWCWretImpl DEF Next, ThreadStep, DWCWret
-  <1>5 (ENABLED <<DWCWret(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DWCWret(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DWCWret(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DWCWretImpl DEF Next, ThreadStep, DWCWret
+  <1>3 (ENABLED <<DWCWret(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadWaitClosed: from the guard of DWCRead, a step of Next
 LEMMA En28 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "waitclosed" /\ wl = x /\ closed /\ op[x] # "wait" PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DWCRead(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DWCRead, TypeOK, Go, vars
-  <1>2 <<DWCRead(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DWCRead(x)>>_vars => <<Next>>_vars
-    BY DWCReadImpl DEF Next, ThreadStep, DWCRead
-  <1>5 (ENABLED <<DWCRead(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DWCRead(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DWCRead(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DWCReadImpl DEF Next, ThreadStep, DWCRead
+  <1>3 (ENABLED <<DWCRead(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* ThreadWaitClosed: from the guard of DWCPark, a step of Next
 LEMMA En29 == ASSUME NEW x \in Threads, TypeOK, rpc[x] = "waitclosed" /\ wl = x /\ ~closed PROVE ENABLED <<Next>>_vars
   <1>1 ENABLED <<DWCPark(x)>>_vars
     BY ConstAssump, ExpandENABLED, AutoUSE DEF DWCPark, TypeOK, Go, vars
-  <1>2 <<DWCPark(x)>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>3 <<Next>>_vars \in BOOLEAN
-    OBVIOUS
-  <1>4 <<DWCPark(x)>>_vars => <<Next>>_vars
-    BY DWCParkImpl DEF Next, ThreadStep, DWCPark
-  <1>5 (ENABLED <<DWCPark(x)>>_vars) => ENABLED <<Next>>_vars
-    BY <1>2, <1>3, <1>4, ENABLEDaxioms
+  <1>2 <<DWCPark(x)>>_vars => <<Next>>_vars
+    <2> SUFFICES ASSUME <<DWCPark(x)>>_vars PROVE <<Next>>_vars
+      OBVIOUS
+    <2> QED
+      BY DWCParkImpl DEF Next, ThreadStep, DWCPark
+  <1>3 (ENABLED <<DWCPark(x)>>_vars) => ENABLED <<Next>>_vars
+    BY <1>2, ENABLEDrules
   <1> QED
-    BY <1>1, <1>5
+    BY <1>1, <1>3
 
 \* one of the guards holds until all are done
 THEOREM Progress ==
