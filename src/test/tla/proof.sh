@@ -49,21 +49,21 @@ cp StreamBufferCounters.tla StreamBufferCountersProof.tla \
    StreamBufferWaitForever.tla StreamBufferWaitForeverRoles.tla StreamBufferWaitForeverLive.tla \
    StreamBufferWaitForeverEnabled.tla StreamBufferWaitForeverLiveProof.tla    StreamBufferSignal.tla StreamBufferSignalProof.tla "$work/"
 cd "$work"
-# the obligations of each module (tlapm ff40755, 2026-11-25)
+# the obligations of each module (tlapm 342a744, 2026-12-24)
 declare -A expected=(
   [StreamBufferCountersProof]=375
   [StreamBufferRecordsProof]=572
   [StreamBufferWaitProof]=709
   [StreamBufferCountLemmas]=704
-  [StreamBufferWaitEnabled]=714
-  [StreamBufferWaitLiveProof]=1054
-  [RefineWaitBase]=0
-  [RefineWaitWriters]=0
-  [RefineWaitReadersA]=0
-  [RefineWaitReadersB]=0
-  [RefineWaitProof]=0
-  [StreamBufferWaitForeverEnabled]=768
-  [StreamBufferWaitForeverLiveProof]=1553
+  [StreamBufferWaitEnabled]=627
+  [StreamBufferWaitLiveProof]=1211
+  [RefineWaitBase]=198
+  [RefineWaitWriters]=777
+  [RefineWaitReadersA]=1040
+  [RefineWaitReadersB]=1262
+  [RefineWaitProof]=68
+  [StreamBufferWaitForeverEnabled]=657
+  [StreamBufferWaitForeverLiveProof]=1563
   [StreamBufferSignalProof]=28
 )
 failed=0

@@ -675,16 +675,20 @@ LEMMA ActWaitLock ==
     <2>2 FV(q) = (IF FPass(q) THEN 9 ELSE 4) /\ FV(q)' = (IF FPass(q) THEN 8 ELSE 3)
          /\ q \notin FBadSet' /\ FRank(q)' = 5
       BY <1>3, <1>4, <2>1, FVAt, FVAtP
+    <2>3 FMeas(r)' - FMeas(r) = -2 \/ FMeas(r)' - FMeas(r) = -3
+      BY ONLY <1>2, <1>3, <2>2
     <2> QED
-      BY <1>1, <1>2, <1>3, <2>2, Decide DEF FKeeps
+      BY <1>1, <2>3, Decide DEF FKeeps
   <1>5 CASE rpc[q] = "woken"
     <2>1 rpc'[q] = "test"
       BY <1>5 DEF ThreadWaitLock, Go, LiveInv, SafeInv, TypeOK
     <2>2 FV(q) = (IF FPass(q) THEN 9 ELSE 4) /\ FV(q)' = (IF FPass(q) THEN 7 ELSE 2)
          /\ q \notin FBadSet' /\ FRank(q)' = 4
       BY <1>3, <1>5, <2>1, FVAt, FVAtP
+    <2>3 FMeas(r)' - FMeas(r) = -4 \/ FMeas(r)' - FMeas(r) = -6
+      BY ONLY <1>2, <1>3, <2>2
     <2> QED
-      BY <1>1, <1>2, <1>3, <2>2, Decide DEF FKeeps
+      BY <1>1, <2>3, Decide DEF FKeeps
   <1> QED
     BY <1>4, <1>5 DEF ThreadWaitLock
 
@@ -1452,8 +1456,20 @@ LEMMA MeasBound ==
       BY <1>1, <2>1, <2>2
   <1>6 FRank(r) \in 0..8
     BY DEF FRank
+  <1>7 FW * FIP \in Nat /\ FW * (3 * Bytes + 3 * NW + 3 * NC + Spurious) \in Nat
+    BY <1>1, <1>3
+  <1>8 Buffered + 8 * FBad + 2 * FSumV + FRank(r) <= Bytes + 28 * FNT + 8
+    BY ONLY <1>1, <1>3, <1>6
+  <1>9 MB \in Nat
+    BY ONLY <1>1, <1>3, <1>7 DEF MB
+  <1>10 FMeas(r) = FW * FIP + (Buffered + 8 * FBad + 2 * FSumV + FRank(r))
+    BY ONLY <1>1, <1>6, <1>7 DEF FMeas
+  <1>11 MB = FW * (3 * Bytes + 3 * NW + 3 * NC + Spurious) + (Bytes + 28 * FNT + 8)
+    BY ONLY <1>1, <1>3, <1>7 DEF MB
+  <1>12 Buffered + 8 * FBad + 2 * FSumV + FRank(r) \in Int /\ Bytes + 28 * FNT + 8 \in Int
+    BY ONLY <1>1, <1>3, <1>6
   <1> QED
-    BY <1>1, <1>3, <1>5, <1>6 DEF FMeas, MB
+    BY ONLY <1>5, <1>7, <1>8, <1>9, <1>10, <1>11, <1>12
 
 THEOREM LiveInvariantF == SpecRole => []LiveInv
   BY LiveInit, LiveStepF, PTL DEF SpecRole
