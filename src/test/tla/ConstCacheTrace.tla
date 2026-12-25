@@ -6,7 +6,7 @@
 (***************************************************************************)
 (* A regression check of check.sh, not a model: the trace of               *)
 (* TraceStreamBuffer.tla comes from the cfg (TraceLog <- TTrace), and TLC  *)
-(* 1.7.4 evaluates such a constant anew at every use (tlaplus issue 648);  *)
+(* evaluates such a constant anew at every use (tlaplus issue 648);        *)
 (* through a definition of its own (Log) it is evaluated once. Each        *)
 (* evaluation of the trace here prints a line, and check.sh requires a few *)
 (* of them over hundreds of states. The lines of a writer's first steps.   *)

@@ -5,7 +5,7 @@
 ---------------------------- MODULE ConstCacheGraph ----------------------------
 (***************************************************************************)
 (* A regression check of check.sh, not a model: the tables of an automaton *)
-(* of TraceGraph.tla come from the cfg (GEdge <- TEdge), and TLC 1.7.4     *)
+(* of TraceGraph.tla come from the cfg (GEdge <- TEdge), and TLC           *)
 (* evaluates such a constant anew at every use (tlaplus issue 648). Read  *)
 (* at each step, the 5.7 MB table of S3A held TLC at ~1,000 states a       *)
 (* minute; through a definition of its own (Edges, Out) it is evaluated    *)

@@ -266,6 +266,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   so they hold under concurrency. A falsified copy of each failed the RAC run (negative controls).
 
 ### Changed
+- **Formal verification: TLA+ tools 2026.12.24.201134 (tlaplus `cc8aa01`, was v1.7.4 of 2024), built from
+  the pinned commit** by `src/test/tla/build-tools.sh` (about 15 s): upstream replaces the jar of its 1.8.0
+  release with every commit, so that file cannot be pinned by SHA-256. v1.7.4 can report success for a
+  violated liveness property (tlaplus issue 1523, fixed 2026-11-27: its own test model passed in 2 of 3
+  runs with v1.7.4 and fails every time now), and `check.sh`'s liveness results rested on it; they hold
+  with the new version, with the same number of states in every model. TLC names the violated property now, which `check.sh`
+  requires, and runs with `-noGenerateSpecTE`, since it would write a trace spec next to the models for
+  every expected violation (`trace.sh` took those for traces).
 - **Formal verification: tlapm `b02ff33` (2026-12-24, was `ff40755`) with OCaml 5.5.2 (was 5.2.1), and jpf-core
   `c517709` (was `e61e396`).** JPF explores exactly the states it did. The TLAPS proofs prove the same theorems
   and needed changes: tlapm's Z3 went from 4.8.9 to 5.4.1, for which a few large steps are split into small ones;

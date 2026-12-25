@@ -58,7 +58,7 @@ apa() { # name, module, invariant, constant init, init, length, expected outcome
 refine() { # module, config
   local log="$work/$2.log"
   set +e
-  java -XX:+UseParallelGC -cp "$jar" tlc2.TLC -workers auto -metadir "$work/$2" \
+  java -XX:+UseParallelGC -cp "$jar" tlc2.TLC -noGenerateSpecTE -workers auto -metadir "$work/$2" \
     -config "$2.cfg" "$1.tla" > "$log" 2>&1
   set -e
   expect "$2" "${3:-Model checking completed. No error has been found.}" "$log"

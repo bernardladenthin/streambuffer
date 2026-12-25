@@ -45,7 +45,10 @@ for t in Trace_*.tla; do
   total=$((total + 1))
   # TLC's output goes to a file: here-strings of it hung Git Bash on Windows when it was large
   out="$tmp/tlc.out"
-  java -XX:+UseParallelGC -Djava.io.tmpdir="$tmp" -cp "$jar" tlc2.TLC -workers 1 -metadir "md_$m"     -config "$m.cfg" "$m.tla" > "$out" 2>&1 || true
+  # -noGenerateSpecTE: every acceptance is a violation, for which TLC would write a trace spec
+  # Trace_*_TTrace_*.tla here, which a later run would take for a trace
+  java -XX:+UseParallelGC -Djava.io.tmpdir="$tmp" -cp "$jar" tlc2.TLC -noGenerateSpecTE -workers 1 \
+    -metadir "md_$m" -config "$m.cfg" "$m.tla" > "$out" 2>&1 || true
   lines=$(grep -c '\[t |->' "$t" || true)
   states=$(grep -oE '[0-9]+ distinct states found' "$out" | grep -oE '^[0-9]+' | tail -1 || true)
   if grep -q "Invariant TraceNotDone is violated" "$out"; then

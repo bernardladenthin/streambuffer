@@ -66,11 +66,11 @@ models=(
   "WaitForever3@StreamBufferWaitForever|Model checking completed. No error has been found.|1594802"
   "WaitForever2W2@StreamBufferWaitForever|Model checking completed. No error has been found.|883826"
   "WaitForeverSpurious2@StreamBufferWaitForever|Model checking completed. No error has been found.|1645670"
-  "WaitForeverNextOnly2@StreamBufferWaitForever|Error: Temporal properties were violated."
-  "WaitForeverNoClose2@StreamBufferWaitForever|Error: Temporal properties were violated."
+  "WaitForeverNextOnly2@StreamBufferWaitForever|Error: Temporal property EveryCallReturns was violated."
+  "WaitForeverNoClose2@StreamBufferWaitForever|Error: Temporal property EveryCallReturns was violated."
   # AllStop fails because forever runs exist; that no run gets stuck is WaitForever2, same constants
-  "WaitForeverRuns2@StreamBufferWaitForever|Error: Temporal properties were violated."
-  "WaitForeverStarve2@StreamBufferWaitForever|Error: Temporal properties were violated."
+  "WaitForeverRuns2@StreamBufferWaitForever|Error: Temporal property AllStop was violated."
+  "WaitForeverStarve2@StreamBufferWaitForever|Error: Temporal property StarvationFree was violated."
   # the "max 1 permit" release of an external signal (F280): before, the first fix, since
   "SignalNone2@StreamBufferSignal|Error: Invariant MaxOne is violated."
   "SignalSkip2@StreamBufferSignal|Error: Invariant NoLostSignal is violated."
@@ -87,7 +87,7 @@ models=(
   "ForeverChunks2@StreamBufferForever|Model checking completed. No error has been found.|31768"
   "ForeverCondition3@StreamBufferForever|Model checking completed. No error has been found.|606945"
   "ForeverWriters2Mixed2@StreamBufferForever|Model checking completed. No error has been found.|673198"
-  "ForeverNextOnlyWaitAndRead2@StreamBufferForever|Error: Temporal properties were violated."
+  "ForeverNextOnlyWaitAndRead2@StreamBufferForever|Error: Temporal property EveryCallReturns was violated."
 )
 
 failed=0
@@ -103,7 +103,8 @@ check() {  # check <entry> [label prefix]: run the model in the current director
   fi
   log="$work/$prefix$model.log"
   set +e
-  java -XX:+UseParallelGC -cp "$jar" tlc2.TLC -workers auto -metadir "$work/$prefix$model" \
+  # -noGenerateSpecTE: TLC would write a trace spec (*_TTrace_*) here for every violation
+  java -XX:+UseParallelGC -cp "$jar" tlc2.TLC -noGenerateSpecTE -workers auto -metadir "$work/$prefix$model" \
     -config "$model.cfg" "$module.tla" > "$log" 2>&1
   set -e
   states="$(grep -oE '[0-9]+ distinct states found' "$log" | tail -1 || true)"
@@ -123,7 +124,8 @@ for entry in "${models[@]}"; do
 done
 
 # a table substituted in the cfg (GEdge <- TEdge, TraceLog <- TTrace) is evaluated once, not at
-# every step: TLC 1.7.4 evaluates such a constant anew at every use (tlaplus issue 648), and A18's
+# every step: TLC evaluates such a constant anew at every use (tlaplus issue 648, still so in
+# 2026.12.24: 29 evaluations instead of 3 without the definitions), and A18's
 # products, which read the automaton's table at each step, ran at ~1,000 states a minute (S3A, 4
 # days). TraceGraph.tla and TraceStreamBuffer.tla read them through definitions of their own, which
 # TLC evaluates once; the modules print a line at each evaluation (3 at the start, per table), the
@@ -132,7 +134,7 @@ cached() {  # cached <module> <table>...: each table evaluated at most 3 times, 
   local m="$1" log="$work/$1.log" n states
   shift
   set +e
-  java -XX:+UseParallelGC -cp "$jar" tlc2.TLC -workers 1 -metadir "$work/$m" -config "$m.cfg" "$m.tla" \
+  java -XX:+UseParallelGC -cp "$jar" tlc2.TLC -noGenerateSpecTE -workers 1 -metadir "$work/$m" -config "$m.cfg" "$m.tla" \
     > "$log" 2>&1
   set -e
   states="$(grep -oE '[0-9]+ distinct states found' "$log" | tail -1 | grep -oE '^[0-9]+' || true)"
@@ -210,7 +212,7 @@ mutate order ReaderOrder INVARIANT "Error: Invariant ReaderOrder is violated." \
   's/THEN \/\\ reads. = \[reads EXCEPT !\[r\] = Append(@, c)\]/THEN \/\\ reads\x27 = [reads EXCEPT ![r] = <<c>> \\o @]/'
 # a reader at the end of a closed stream starts again instead of returning -1: it keeps taking
 # steps (no deadlock, which the older code's controls show) and never finishes
-mutate livelock AllReadersFinish PROPERTY "Error: Temporal properties were violated." \
+mutate livelock AllReadersFinish PROPERTY "Error: Temporal property AllReadersFinish was violated." \
   '/^ReaderEof(r) ==$/,/^$/ s/Goto(r, "done")/Goto(r, "start")/'
 
 # every model is run: each .cfg here is an entry above, a model of inductive.sh, or a ConstCache one

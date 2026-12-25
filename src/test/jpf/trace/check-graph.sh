@@ -164,7 +164,7 @@ product() {  # product <label> <graph> <model dir> [sed for the cfg]: TLC's dump
   # half-written copy (a run of 12 scenarios: "Could not parse module TLC", no result)
   rm -rf "$d/tmp" && mkdir -p "$d/tmp" || return 2
   (cd "$d" && "$JAVA_TLC" -XX:+UseParallelGC ${TLC_HEAP:+"-Xmx$TLC_HEAP"} -Djava.io.tmpdir="$d/tmp" \
-     -cp "$TLA2TOOLS" tlc2.TLC -workers "${TLC_WORKERS:-auto}" \
+     -cp "$TLA2TOOLS" tlc2.TLC -noGenerateSpecTE -workers "${TLC_WORKERS:-auto}" \
      -dump dot,actionlabels product.dot -config "Graph_$name.cfg" "Graph_$name.tla" > tlc.log 2>&1) || true
   rm -rf "$d/tmp"
   local ze=0
