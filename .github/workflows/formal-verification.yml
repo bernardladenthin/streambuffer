@@ -112,7 +112,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Display CPU Info
-        uses: bernardladenthin/actions/common/print-host-info@947a1d2e3ca73f2a8e993e7423a263c595afd806 # v1.2.6
+        uses: bernardladenthin/actions/common/print-host-info@3983b81291f16cffdb1c26d33506d13da1156f2d # v1.2.7
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version-file: .java-version
@@ -194,7 +194,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Display CPU Info
-        uses: bernardladenthin/actions/common/print-host-info@947a1d2e3ca73f2a8e993e7423a263c595afd806 # v1.2.6
+        uses: bernardladenthin/actions/common/print-host-info@3983b81291f16cffdb1c26d33506d13da1156f2d # v1.2.7
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version-file: .java-version
@@ -294,7 +294,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Display CPU Info
-        uses: bernardladenthin/actions/common/print-host-info@947a1d2e3ca73f2a8e993e7423a263c595afd806 # v1.2.6
+        uses: bernardladenthin/actions/common/print-host-info@3983b81291f16cffdb1c26d33506d13da1156f2d # v1.2.7
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           # 25 builds the repo's Java-8 production classes (matching the shipped bytecode);
@@ -505,7 +505,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Display CPU Info
-        uses: bernardladenthin/actions/common/print-host-info@947a1d2e3ca73f2a8e993e7423a263c595afd806 # v1.2.6
+        uses: bernardladenthin/actions/common/print-host-info@3983b81291f16cffdb1c26d33506d13da1156f2d # v1.2.7
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version-file: .java-version
@@ -682,7 +682,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Display CPU Info
-        uses: bernardladenthin/actions/common/print-host-info@947a1d2e3ca73f2a8e993e7423a263c595afd806 # v1.2.6
+        uses: bernardladenthin/actions/common/print-host-info@3983b81291f16cffdb1c26d33506d13da1156f2d # v1.2.7
       - name: Cache the tlapm release
         id: tlapm-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
@@ -758,7 +758,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Display CPU Info
-        uses: bernardladenthin/actions/common/print-host-info@947a1d2e3ca73f2a8e993e7423a263c595afd806 # v1.2.6
+        uses: bernardladenthin/actions/common/print-host-info@3983b81291f16cffdb1c26d33506d13da1156f2d # v1.2.7
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version-file: .java-version
@@ -805,7 +805,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Display CPU Info
-        uses: bernardladenthin/actions/common/print-host-info@947a1d2e3ca73f2a8e993e7423a263c595afd806 # v1.2.6
+        uses: bernardladenthin/actions/common/print-host-info@3983b81291f16cffdb1c26d33506d13da1156f2d # v1.2.7
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version-file: .java-version
