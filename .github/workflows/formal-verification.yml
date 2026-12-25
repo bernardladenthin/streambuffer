@@ -289,8 +289,8 @@ jobs:
       # AtomicLong model patch on any bump (jpf-core has no release cadence to track).
       JPF_SHA: "c517709377c52fc91f04544fa8e3c2eaed9b3341"
       # TLC for A18's graph check (the same pin as the tla-model job)
-      TLA_TOOLS_VERSION: "v1.7.4"
-      TLA_TOOLS_SHA256: "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+      TLA_TOOLS_VERSION: "2026.12.24.201134"
+      TLA_TOOLS_SHA: "cc8aa015febd8504d74f19b475da489848af9de9"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Display CPU Info
@@ -450,9 +450,7 @@ jobs:
           java -cp "$cp" net.ladenthin.streambuffer.trace.TracedClassDump "$PWD/target/a18/traced"
           java -cp "$cp" net.ladenthin.streambuffer.trace.TracedClassDump "$PWD/target/a18/traced-mutant" no-decrement
           java -cp "$cp" net.ladenthin.streambuffer.trace.TracedClassDump "$PWD/target/a18/traced-nosignal" no-write-signal
-          curl --fail --location --retry 3 -o "$RUNNER_TEMP/tla2tools.jar" \
-            "https://github.com/tlaplus/tlaplus/releases/download/$TLA_TOOLS_VERSION/tla2tools.jar"
-          echo "$TLA_TOOLS_SHA256  $RUNNER_TEMP/tla2tools.jar" | sha256sum --check --strict
+          bash src/test/tla/build-tools.sh "$RUNNER_TEMP/tla2tools.jar" "$TLA_TOOLS_VERSION" "$TLA_TOOLS_SHA"
           # the subset check and its reference on hand-written products (also compressed, a cut dump)
           JAVA="$JAVA_HOME_11_X64/bin/java" bash src/test/jpf/trace/graphcheck-test.sh
           # the minimal automaton on hand-written graphs, worked out by hand
@@ -557,10 +555,11 @@ jobs:
   # src/test/tla/check.sh runs every model against its expected outcome: the models of the code
   # since F278 (Protocol "condition" with the re-check) must check clean, safety and liveness; the
   # models of the code before it must fail with exactly the error that shows the defect
-  # (NoEmptyTake violated, deadlock after the close). tla2tools.jar is pinned by version and
-  # SHA-256 (computed from the release asset, which GitHub lists without a digest for v1.7.4).
-  # Not v1.8.0: that is upstream's rolling pre-release, whose jar every commit on tlaplus master
-  # replaces (its README), so a pinned SHA-256 would break at the next one.
+  # (NoEmptyTake violated, deadlock after the close). tla2tools.jar is built from a
+  # pinned commit (build-tools.sh, about 15 s), the one upstream's tag TLA_TOOLS_VERSION names:
+  # every commit on tlaplus master replaces the jar of its v1.8.0 release, so a pinned SHA-256
+  # of that would break at the next one. v1.7.4 (2024), the last fixed file, can report success
+  # for a violated liveness property (tlaplus issue 1523, fixed 2026-11-27).
   # Trace validation (A6): runs of the instrumented code (net.ladenthin.streambuffer.trace) must
   # be runs of the model (trace.sh), and wrong models and corrupted traces must be rejected
   # (trace-controls.sh); a few minutes.
@@ -577,8 +576,8 @@ jobs:
     # runner on 2026-11-27 ran into the old 75 (check.sh 33 min, traces 7, inductive.sh past 35)
     timeout-minutes: 120
     env:
-      TLA_TOOLS_VERSION: "v1.7.4"
-      TLA_TOOLS_SHA256: "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+      TLA_TOOLS_VERSION: "2026.12.24.201134"
+      TLA_TOOLS_SHA: "cc8aa015febd8504d74f19b475da489848af9de9"
       APALACHE_VERSION: "0.63.0"
       # SHA-256 of apalache-0.63.0.tgz, from the release's sha256sum.txt
       APALACHE_SHA256: "a756e96af249bf33cd7629667a49472cb26ac8227c48583da139b414834d59df"
@@ -588,11 +587,8 @@ jobs:
         with:
           java-version-file: .java-version
           distribution: temurin
-      - name: Download tla2tools.jar (pinned, checksum-verified)
-        run: |
-          set -euo pipefail
-          curl --fail --location --retry 3 -o "$RUNNER_TEMP/tla2tools.jar"             "https://github.com/tlaplus/tlaplus/releases/download/$TLA_TOOLS_VERSION/tla2tools.jar"
-          echo "$TLA_TOOLS_SHA256  $RUNNER_TEMP/tla2tools.jar" | sha256sum --check --strict
+      - name: Build tla2tools.jar from the pinned commit
+        run: bash src/test/tla/build-tools.sh "$RUNNER_TEMP/tla2tools.jar" "$TLA_TOOLS_VERSION" "$TLA_TOOLS_SHA"
       - name: Model-check every model against its expected outcome
         run: |
           set -euo pipefail
@@ -643,7 +639,7 @@ jobs:
         run: |
           set -euo pipefail
           bash src/test/verification/manifest.sh manifest-tla-model.json tla-model \
-            "rows=V10 V11 V16 V17" "tool=TLC $TLA_TOOLS_VERSION" "tool_sha256=$TLA_TOOLS_SHA256" \
+            "rows=V10 V11 V16 V17" "tool=TLC $TLA_TOOLS_VERSION" "tool_commit=$TLA_TOOLS_SHA" \
             "apalache=$APALACHE_VERSION" "apalache_sha256=$APALACHE_SHA256" \
             "models_ok=$(grep -c '^OK' tla-check.log || true)" \
             "traces=$(grep -oE 'traces: [0-9]+, accepted: [0-9]+' tla-trace.log | head -1)" \

@@ -6,7 +6,7 @@
 # Machine side of a long run (README.md here): installs what the runs need, at the versions of
 # .github/workflows/formal-verification.yml (read from the payload's copy, so the pins never drift
 # from CI) and checked against its SHA-256 where CI checks one. Debian/Ubuntu, as root.
-#   tlc       tla2tools.jar (TLA_TOOLS_VERSION, TLA_TOOLS_SHA256)
+#   tlc       tla2tools.jar built from TLA_TOOLS_SHA with JDK 11 (src/test/tla/build-tools.sh)
 #   apalache  Apalache (APALACHE_VERSION, APALACHE_SHA256) and a JDK 21 for it
 #   jpf       jpf-core at JPF_SHA with the AtomicLong model patch of src/test/jpf, built with JDK 11
 #   tlapm     tlapm built from TLAPM_SHA with OCaml OCAML_VERSION (about 10-20 min; Isabelle is a
@@ -60,8 +60,8 @@ prev="$(grep -E '^export (TLA2TOOLS|APALACHE|JPF_CORE|TLAPM)=' "$tools/env.sh" 2
 } > "$tools/env.sh"
 
 case "$args" in *" tlc "*)
-  fetch "https://github.com/tlaplus/tlaplus/releases/download/$(pin TLA_TOOLS_VERSION)/tla2tools.jar" \
-    "$tools/tla2tools.jar" "$(pin TLA_TOOLS_SHA256)"
+  JAVA_HOME="$(dirname "$(dirname "$j11")")" bash "$here/../tla/build-tools.sh" "$tools/tla2tools.jar" \
+    "$(pin TLA_TOOLS_VERSION)" "$(pin TLA_TOOLS_SHA)"
   echo "export TLA2TOOLS=$tools/tla2tools.jar" >> "$tools/env.sh"
   echo "== tla2tools $(pin TLA_TOOLS_VERSION) ok" ;;
 esac

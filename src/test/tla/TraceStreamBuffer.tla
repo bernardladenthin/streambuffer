@@ -23,7 +23,7 @@
 (* read and written, who holds which lock, where the thread is, what its   *)
 (* calls returned. Other threads move only at their own lines. The trace  *)
 (* is accepted if some placement consumes every line: then the invariant   *)
-(* TraceNotDone is violated (TLC 1.7.4 has no POSTCONDITION), and trace.sh  *)
+(* TraceNotDone is violated (it stops at the first acceptance), and trace.sh *)
 (* reads that violation as the verdict "accepted".                          *)
 (***************************************************************************)
 EXTENDS StreamBuffer, TLC
@@ -138,7 +138,7 @@ Obs(e) ==
     /\ IsReader(e.t) => WaitPc(e)
 
 -----------------------------------------------------------------------------
-(* The trace through a definition of its own: TLC 1.7.4 evaluates a       *)
+(* The trace through a definition of its own: TLC evaluates a             *)
 (* constant substituted in the cfg (TraceLog <- TTrace) anew at every use, *)
 (* the whole trace at each step, but a definition of constant level once   *)
 (* (tlaplus issue 648). check.sh counts the evaluations (ConstCacheTrace). *)

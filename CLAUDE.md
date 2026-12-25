@@ -165,7 +165,11 @@ deliberately not part of the synchronous Publish pipeline and never a required c
    `IllegalAccessError`); before using another JDK collection in `StreamBuffer`, run the RAC job. `StreamBufferSignal.tla` (TLC: the old release
    reaches two permits, the plain skip loses a signal) and `StreamBufferSignalProof.tla` (TLAPS: at
    most one permit and no lost signal, any number of signalers) model it; change them with that
-   code. `tla2tools.jar` v1.7.4 and Apalache are pinned by SHA-256. When the wait/signal
+   code. Apalache is pinned by SHA-256; `tla2tools.jar` is built from a pinned
+   tlaplus commit (`src/test/tla/build-tools.sh`; version and commit in the workflow, twice): upstream
+   replaces its 1.8.0 jar with every commit, and 1.7.4 can miss a liveness violation (tlaplus issue
+   1523). A bump runs `check.sh`, `trace.sh` with its controls, the `Refine*` models and `check-graph.sh`
+   S1A. TLC runs with `-noGenerateSpecTE`, else every expected violation leaves a trace spec behind. When the wait/signal
    code changes, change the model with it, and the abstractions, the mappings in the `Refine*.tla`
    modules and the proofs too (a new step of `StreamBufferWait.tla` also needs its rank in
    `StreamBufferWaitLive.tla` and a witness action in `StreamBufferWaitEnabled.tla`; a new step of
@@ -211,7 +215,7 @@ deliberately not part of the synchronous Publish pipeline and never a required c
    `TraceStreamBuffer.tla` checks `waitingReaders` exactly; `RefineWait.tla`, `RefineRecords.tla`
    and `RefineWaitProof.tla` map a thread in it to where it goes next (`MapPc`, `MapWl`). A table that comes from the cfg
    (`GEdge <- TEdge`, `TraceLog <- TTrace`) is read only through a definition of its own (`Edges`,
-   `Out`, `Log`): TLC 1.7.4 evaluates a substituted constant anew at every use (tlaplus issue 648),
+   `Out`, `Log`): TLC evaluates a substituted constant anew at every use (tlaplus issue 648),
    which made the products ~36 times slower; `check.sh` counts the evaluations (`ConstCache*`).
    **Long runs on a rented machine** (`src/test/remote/`, README there): `pack.sh` builds the
    payload locally, `setup.sh` installs the tools at the workflow's pins, `run-a18.sh` and

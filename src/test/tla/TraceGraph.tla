@@ -36,7 +36,7 @@ VARIABLES
 
 gvars == <<vars, l, k, g, pend>>
 
-(* The tables through definitions of their own: TLC 1.7.4 evaluates a     *)
+(* The tables through definitions of their own: TLC evaluates a           *)
 (* constant substituted in the cfg (GEdge <- TEdge) anew at every use, the *)
 (* whole table at each step, but a definition of constant level once       *)
 (* (tlaplus issue 648). check.sh counts the evaluations (ConstCacheGraph). *)

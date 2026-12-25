@@ -46,9 +46,8 @@ annotated, so everything below is genuinely still open.
   **Waiting on others:**
   - an Apalache release with apalache#3505 (merged 2026-11-12): then bump `APALACHE_VERSION` (A13,
     below);
-  - a fixed release of the TLA+ tools after v1.7.4 (v1.8.0 is upstream's rolling pre-release: its jar
-    is replaced with every commit on their `master`, so it cannot be pinned by SHA-256): then re-check
-    `check.sh`'s counts, and `ConstCache*` (tlaplus issue 648) first;
+  - tlaplus issue 648 (TLC evaluates a constant substituted in the cfg anew at every use; still so in
+    2026.12.24.201134): once fixed, `Edges`, `Out` and `Log` and the `ConstCache*` checks can go;
   - jpf-core#664 (the `AtomicLong` model) and #665 (lambda type name vs. anonymous classes), opened
     2026-11-11: their CI waits for the maintainers' approval; once merged and pinned, the
     `AtomicLong` patch of the `jpf-interleavings` job can go.

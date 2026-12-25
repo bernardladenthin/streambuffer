@@ -636,8 +636,8 @@ the model's state:
   `no-write-signal` (`TraceMutants`) now has every trace with a committed write rejected.
 
 Other threads move only at their own lines. A trace is accepted if some placement consumes every
-line. TLC 1.7.4 has no `POSTCONDITION`, so the verdict is the inverted invariant `TraceNotDone`,
-which TLC violates exactly then. Deadlock checking is off, as the paper says. A rejected trace
+line. The verdict is the inverted invariant `TraceNotDone`, which TLC violates exactly then (it was
+chosen because TLC 1.7.4 has no `POSTCONDITION`, and it stops at the first acceptance). Deadlock checking is off, as the paper says. A rejected trace
 prints the first line no placement could consume.
 
 **Results** (2026-11-13, local, TLC 1.7.4, `trace.sh`, assertions on in the traced class):
@@ -835,8 +835,7 @@ errors.
 ## Run it
 
 ```bash
-curl -fLo tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
-sha256sum tla2tools.jar   # 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+bash src/test/tla/build-tools.sh "$PWD/tla2tools.jar"   # from the pinned commit, about 15 s, JDK 11+
 bash src/test/tla/check.sh "$PWD/tla2tools.jar"
 
 # A6: record traces of the instrumented code (3 runs per scenario, yields 32/256), check them
