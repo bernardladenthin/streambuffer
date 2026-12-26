@@ -287,6 +287,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   write 21 GB of log. The stress loops and the jqwik properties had been cut down under `-Pjml-rac` for that
   reason; the cut is gone (up to 400 times more iterations), and the suite takes 2:36 min there. ESC proves the
   same 17 of 17 methods with Z3 and with cvc5.
+- **maven-enforcer-plugin 3.8.0 (from 3.7.0)**, in step with the sibling repositories. It needs Maven 3.9.0, which the
+  build requires already.
 - **japicmp-maven-plugin 1.0.0, awaitility 4.4.1 (test scope), pitest-maven 1.31.1, maven-source-plugin
   3.5.0, git-commit-id-maven-plugin 10.1.1 and `codecov/codecov-action` v7.2.0**, the shared build tooling in
   step with the sibling repositories.
