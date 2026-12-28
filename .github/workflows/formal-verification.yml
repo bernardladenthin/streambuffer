@@ -289,8 +289,8 @@ jobs:
       # AtomicLong model patch on any bump (jpf-core has no release cadence to track).
       JPF_SHA: "c517709377c52fc91f04544fa8e3c2eaed9b3341"
       # TLC for A18's graph check (the same pin as the tla-model job)
-      TLA_TOOLS_VERSION: "2026.12.24.201134"
-      TLA_TOOLS_SHA: "cc8aa015febd8504d74f19b475da489848af9de9"
+      TLA_TOOLS_VERSION: "2026.12.27.014309"
+      TLA_TOOLS_SHA: "52a6ba2d8259ab43c365cc525d4f36e4da2986c9"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Display CPU Info
@@ -576,8 +576,8 @@ jobs:
     # runner on 2026-11-27 ran into the old 75 (check.sh 33 min, traces 7, inductive.sh past 35)
     timeout-minutes: 120
     env:
-      TLA_TOOLS_VERSION: "2026.12.24.201134"
-      TLA_TOOLS_SHA: "cc8aa015febd8504d74f19b475da489848af9de9"
+      TLA_TOOLS_VERSION: "2026.12.27.014309"
+      TLA_TOOLS_SHA: "52a6ba2d8259ab43c365cc525d4f36e4da2986c9"
       APALACHE_VERSION: "0.63.0"
       # SHA-256 of apalache-0.63.0.tgz, from the release's sha256sum.txt
       APALACHE_SHA256: "a756e96af249bf33cd7629667a49472cb26ac8227c48583da139b414834d59df"
