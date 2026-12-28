@@ -266,7 +266,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   so they hold under concurrency. A falsified copy of each failed the RAC run (negative controls).
 
 ### Changed
-- **Formal verification: TLA+ tools 2026.12.24.201134 (tlaplus `cc8aa01`, was v1.7.4 of 2024), built from
+- **Formal verification: TLA+ tools 2026.12.27.014309 (tlaplus `52a6ba2`, was v1.7.4 of 2024), built from
   the pinned commit** by `src/test/tla/build-tools.sh` (about 15 s): upstream replaces the jar of its 1.8.0
   release with every commit, so that file cannot be pinned by SHA-256. v1.7.4 can report success for a
   violated liveness property (tlaplus issue 1523, fixed 2026-11-27: its own test model passed in 2 of 3
@@ -289,10 +289,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   same 17 of 17 methods with Z3 and with cvc5.
 - **maven-enforcer-plugin 3.8.0 (from 3.7.0)**, in step with the sibling repositories. It needs Maven 3.9.0, which the
   build requires already.
-- **japicmp-maven-plugin 1.0.0, awaitility 4.4.1 (test scope), pitest-maven 1.31.1, maven-source-plugin
+- **japicmp-maven-plugin 1.1.0, awaitility 4.4.1 (test scope), pitest-maven 1.31.1, maven-source-plugin
   3.5.0, git-commit-id-maven-plugin 10.1.1 and `codecov/codecov-action` v7.2.0**, the shared build tooling in
   step with the sibling repositories.
-  japicmp's major version is a redesigned HTML report (`target/japicmp/`); the compatibility gate and its
+  japicmp 1.0.0 brought a redesigned HTML report (`target/japicmp/`); the compatibility gate and its
   configuration are unchanged.
 - **spotless-maven-plugin 3.12.0, `ossf/scorecard-action` v2.6.0, `github/codeql-action` v4.39.4 and
   `anthropics/claude-code-action` v1.0.286**, in step with the sibling repositories.

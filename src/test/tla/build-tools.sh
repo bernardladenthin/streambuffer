@@ -5,7 +5,7 @@
 #
 # Builds tla2tools.jar from a pinned commit of tlaplus. Upstream has no fixed file after v1.7.4:
 # every commit on its master replaces the jar of the v1.8.0 and the rolling release, so a SHA-256
-# of it breaks at the next one. Each build of master has a tag of its date (2026.12.24.201134),
+# of it breaks at the next one. Each build of master has a tag of its date (2026.12.27.014309),
 # which names a commit but carries no jar. The commit hash is the check of the sources here.
 # Takes about 15 s. Needs git, curl and a JDK 11 or later on PATH (or JAVA_HOME).
 #
