@@ -39,7 +39,7 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-        curl --fail --location --retry 3 -o "$RUNNER_TEMP/openjml.zip" \
+        curl --proto '=https' --fail --location --retry 3 -o "$RUNNER_TEMP/openjml.zip" \
           "https://github.com/OpenJML/OpenJML/releases/download/${{ inputs.version }}/openjml-ubuntu-24.04-${{ inputs.version }}.zip"
         echo "${{ inputs.sha256 }}  $RUNNER_TEMP/openjml.zip" | sha256sum --check --strict
         mkdir -p "$RUNNER_TEMP/openjml"

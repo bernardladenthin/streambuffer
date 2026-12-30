@@ -35,7 +35,7 @@ pin() { # the first value of a key in the workflow's env blocks
   echo "$v"
 }
 fetch() { # url, file, sha256 (or "" when CI pins none)
-  curl -sS --fail --location --retry 5 --retry-all-errors --retry-delay 20 -o "$2" "$1"
+  curl -sS --proto '=https' --fail --location --retry 5 --retry-all-errors --retry-delay 20 -o "$2" "$1"
   [ -z "$3" ] || echo "$3  $2" | sha256sum --check --strict
 }
 args=" $* "

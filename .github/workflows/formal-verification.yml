@@ -619,7 +619,7 @@ jobs:
       - name: Download Apalache (pinned, checksum-verified)
         run: |
           set -euo pipefail
-          curl --fail --location --retry 3 -o "$RUNNER_TEMP/apalache.tgz" \
+          curl --proto '=https' --fail --location --retry 3 -o "$RUNNER_TEMP/apalache.tgz" \
             "https://github.com/apalache-mc/apalache/releases/download/v$APALACHE_VERSION/apalache-$APALACHE_VERSION.tgz"
           echo "$APALACHE_SHA256  $RUNNER_TEMP/apalache.tgz" | sha256sum --check --strict
           mkdir -p "$RUNNER_TEMP/apalache"
@@ -703,7 +703,7 @@ jobs:
           # with a single wget, and skips the download for an archive already in _build_cache whose
           # SHA-256 matches the one pinned in deps/isabelle/dune.mk (it checks it either way)
           mkdir -p "$src/_build_cache"
-          curl --fail --location --retry 5 --retry-all-errors --retry-delay 30 \
+          curl --proto '=https' --fail --location --retry 5 --retry-all-errors --retry-delay 30 \
             -o "$src/_build_cache/$ISABELLE_ARCHIVE" \
             "https://isabelle.in.tum.de/website-Isabelle2025/dist/$ISABELLE_ARCHIVE"
           make -C "$src" opam-deps

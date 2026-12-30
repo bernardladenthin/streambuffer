@@ -266,6 +266,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   so they hold under concurrency. A falsified copy of each failed the RAC run (negative controls).
 
 ### Changed
+- **Downloads accept only HTTPS, on redirects too**: the `curl` calls of `setup-openjml`,
+  `formal-verification.yml`, `src/test/tla/build-tools.sh` and `src/test/remote/setup.sh` run with
+  `--proto '=https'` (SonarCloud `githubactions:S6506`).
 - **Formal verification: TLA+ tools 2026.12.27.014309 (tlaplus `52a6ba2`, was v1.7.4 of 2024), built from
   the pinned commit** by `src/test/tla/build-tools.sh` (about 15 s): upstream replaces the jar of its 1.8.0
   release with every commit, so that file cannot be pinned by SHA-256. v1.7.4 can report success for a
