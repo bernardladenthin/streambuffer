@@ -38,7 +38,7 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
 fetch() { # Maven Central artifact of org.apache.ant, SHA-256
-  curl -sS --fail --location --retry 5 --retry-all-errors --retry-delay 10 -o "$work/$1.jar" \
+  curl -sS --proto '=https' --fail --location --retry 5 --retry-all-errors --retry-delay 10 -o "$work/$1.jar" \
     "https://repo1.maven.org/maven2/org/apache/ant/$1/1.10.18/$1-1.10.18.jar"
   echo "$2  $work/$1.jar" | sha256sum --check --strict --quiet
 }
